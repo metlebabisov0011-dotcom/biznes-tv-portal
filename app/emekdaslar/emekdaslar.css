@@ -1,0 +1,394 @@
+.emp-page {
+  min-height: 100vh;
+  background: var(--bg-page, #030b1a);
+  color: var(--text-primary, #f1f5f9);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.emp-header {
+  background: var(--bg-surface, #040f23);
+  border-bottom: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  padding: 20px 24px 0;
+}
+
+.emp-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.emp-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary, #f1f5f9);
+}
+
+.emp-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary, #94a3b8);
+  margin: 4px 0 0;
+}
+
+.emp-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.emp-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated, #0a1934);
+  border: 1px solid var(--border-strong, rgba(148, 163, 184, 0.25));
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary, #f1f5f9);
+  cursor: pointer;
+}
+
+.emp-btn-outline:hover {
+  background: var(--bg-hover, #0f2347);
+}
+
+.emp-search-wrap {
+  position: relative;
+}
+
+.emp-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary, #94a3b8);
+  pointer-events: none;
+}
+
+.emp-search {
+  width: 220px;
+  padding: 7px 12px 7px 32px;
+  border: 1px solid var(--border-strong, rgba(148, 163, 184, 0.25));
+  border-radius: 8px;
+  background: var(--bg-elevated, #0a1934);
+  font-size: 12px;
+  color: var(--text-primary, #f1f5f9);
+  outline: none;
+}
+
+.emp-search:focus {
+  border-color: var(--accent, #38bdf8);
+  background: var(--bg-surface, #040f23);
+}
+
+.emp-tabs {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.emp-tab {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #94a3b8);
+  cursor: pointer;
+}
+
+.emp-tab:hover {
+  background: var(--bg-hover, #0f2347);
+  color: var(--text-primary, #f1f5f9);
+}
+
+.emp-tab.active {
+  background: var(--accent-soft, rgba(56, 189, 248, 0.14));
+  color: var(--accent, #38bdf8);
+  box-shadow: inset 0 0 0 1px var(--border-subtle, rgba(56, 189, 248, 0.16));
+}
+
+.emp-body {
+  padding: 24px;
+}
+
+.emp-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ok-bg, rgba(16, 185, 129, 0.16));
+  border: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  color: var(--ok-text, #6ee7b7);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.emp-card {
+  background: var(--bg-surface, #040f23);
+  border: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.25);
+}
+
+.emp-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.emp-table thead {
+  background: var(--bg-elevated, #0a1934);
+  border-bottom: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+}
+
+.emp-table th {
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.emp-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  vertical-align: middle;
+}
+
+.emp-table tbody tr:hover {
+  background: var(--bg-hover, #0f2347);
+}
+
+.emp-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.emp-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--bg-elevated, #0a1934);
+  border: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  color: var(--accent, #38bdf8);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emp-name {
+  font-weight: 600;
+  color: var(--text-primary, #f1f5f9);
+}
+
+.emp-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.emp-badge-role {
+  background: var(--badge-role-bg, rgba(56, 189, 248, 0.14));
+  color: var(--badge-role-text, #7dd3fc);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.emp-badge-danger {
+  background: var(--badge-danger-bg, rgba(244, 63, 94, 0.16));
+  color: var(--badge-danger-text, #fda4af);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.emp-badge-dept {
+  background: var(--bg-elevated, #0a1934);
+  border: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  color: var(--text-primary, #f1f5f9);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.emp-workload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.emp-active-cnt {
+  color: var(--accent, #38bdf8);
+}
+
+.emp-done-cnt {
+  color: var(--ok-text, #6ee7b7);
+}
+
+.emp-bar {
+  width: 80px;
+  height: 6px;
+  background: var(--bg-elevated, #0a1934);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.emp-bar-fill {
+  height: 100%;
+  background: #10b981;
+}
+
+.emp-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--accent, #38bdf8);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.emp-link-btn:hover {
+  background: var(--accent-soft, rgba(56, 189, 248, 0.14));
+}
+
+.emp-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--drawer-overlay, rgba(2, 6, 23, 0.72));
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.emp-drawer {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  background: var(--bg-surface, #040f23);
+  border-left: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  padding: 24px;
+  overflow-y: auto;
+  box-shadow: -8px 0 30px rgba(2, 6, 23, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.emp-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  padding-bottom: 14px;
+}
+
+.emp-box {
+  background: var(--bg-elevated, #0a1934);
+  border: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  color: var(--text-primary, #f1f5f9);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emp-input,
+.emp-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong, rgba(148, 163, 184, 0.25));
+  border-radius: 8px;
+  background: var(--bg-elevated, #0a1934);
+  font-size: 13px;
+  color: var(--text-primary, #f1f5f9);
+  box-sizing: border-box;
+}
+
+.emp-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.emp-btn-suspend {
+  background: var(--warn-bg, rgba(245, 158, 11, 0.16));
+  color: var(--warn-text, #fcd34d);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emp-btn-archive {
+  background: var(--badge-danger-bg, rgba(244, 63, 94, 0.16));
+  color: var(--badge-danger-text, #fda4af);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emp-btn-open {
+  background: var(--ok-bg, rgba(16, 185, 129, 0.16));
+  color: var(--ok-text, #6ee7b7);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emp-btn-primary {
+  background: var(--accent, #38bdf8);
+  color: #030b1a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emp-audit-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-subtle, rgba(56, 189, 248, 0.16));
+  font-size: 13px;
+}

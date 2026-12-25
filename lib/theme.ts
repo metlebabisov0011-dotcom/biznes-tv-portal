@@ -1,0 +1,25 @@
+export type PortalTheme = "dark" | "light";
+
+export const THEME_STORAGE_KEY = "btv_portal_theme_v1";
+
+export function getSavedTheme(): PortalTheme {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const val = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return val === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+export function applyPortalTheme(theme: PortalTheme): void {
+  if (typeof document === "undefined") return;
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    window.dispatchEvent(new CustomEvent("btv-theme-change", { detail: theme }));
+  } catch {
+    // ignore storage errors
+  }
+}

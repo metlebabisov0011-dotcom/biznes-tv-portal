@@ -1,0 +1,386 @@
+﻿"use client";
+
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Home,
+  CheckSquare,
+  Video,
+  FileSpreadsheet,
+  TrendingUp,
+  UserCheck,
+  Trophy,
+  Clock,
+  Briefcase,
+  Package,
+  FileText,
+  PenTool,
+  HelpCircle,
+  CalendarCheck,
+  Wallet,
+  MessageSquare,
+  BarChart3,
+  Settings,
+  Calendar,
+  Radio,
+  BookOpen,
+  ScrollText,
+  Network,
+  Lightbulb,
+  StickyNote,
+  ShieldCheck,
+  ChevronDown,
+  ChevronRight,
+  Menu,
+  X,
+} from "lucide-react";
+
+export type PortalRole =
+  | "bas_direktor"
+  | "layihe_rehberi"
+  | "koordinator"
+  | "emekdas";
+
+export interface StaffMember {
+  id: string;
+  name: string;
+  roleLabel: string;
+  role: PortalRole;
+  department?: string;
+}
+
+export interface SidebarProps {
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
+  activeRole?: PortalRole;
+  isMobile?: boolean;
+  isOpenMobile?: boolean;
+  onCloseMobile?: () => void;
+  role?: PortalRole;
+  userName?: string;
+  onChangeRole?: React.Dispatch<React.SetStateAction<PortalRole>>;
+  selectedStaffId?: string;
+  onChangeStaffId?: React.Dispatch<React.SetStateAction<string>>;
+}
+
+export const STAFF_MEMBERS: StaffMember[] = [
+  {
+    id: "staff-metin",
+    name: "Mətin Abışov",
+    roleLabel: "İT rəhbər / Baş direktor",
+    role: "bas_direktor",
+    department: "İT və Yayım",
+  },
+  {
+    id: "staff-nigar",
+    name: "Nigar Ələsgərova",
+    roleLabel: "Direktor / Layihə rəhbəri",
+    role: "layihe_rehberi",
+    department: "İstehsal və Layihələr",
+  },
+  {
+    id: "staff-coord",
+    name: "Əməliyyat Koordinatoru",
+    roleLabel: "Koordinator",
+    role: "koordinator",
+    department: "Əməliyyat",
+  },
+  {
+    id: "staff-member",
+    name: "Portal Əməkdaşı",
+    roleLabel: "Əməkdaş",
+    role: "emekdas",
+    department: "Redaksiya",
+  },
+];
+
+interface NavItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ size?: number; color?: string }>;
+  roles?: PortalRole[];
+}
+
+interface NavGroup {
+  id: string;
+  title: string;
+  items: NavItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "core",
+    title: "Əsas İdarəetmə",
+    items: [
+      { label: "Ana Səhifə", href: "/", icon: Home },
+      { label: "Tapşırıqlar", href: "/tapsiriqlarim", icon: CheckSquare },
+      { label: "Çəkilişlər", href: "/cekilisler", icon: Video },
+      { label: "Hesabatım", href: "/hesabatim", icon: FileSpreadsheet },
+      { label: "Təqvim", href: "/teqvim", icon: Calendar },
+      { label: "Qeydlər", href: "/qeydler", icon: StickyNote },
+    ],
+  },
+  {
+    id: "broadcast",
+    title: "Efir və Kontent",
+    items: [
+      { label: "Yayım Cədvəli", href: "/yayim-cedveli", icon: Radio },
+      { label: "Məlumat Bazası", href: "/melumat-bazasi", icon: BookOpen },
+      { label: "Protokollar", href: "/protokollar", icon: ScrollText },
+      { label: "Rəy və Təkliflər", href: "/rey-teklif", icon: Lightbulb },
+    ],
+  },
+  {
+    id: "performance",
+    title: "KPI və Davamiyyət",
+    items: [
+      { label: "KPI Göstəricilər", href: "/kpi", icon: TrendingUp },
+      { label: "Mənim KPI", href: "/menim-kpi", icon: UserCheck },
+      { label: "KPI Reytinqi", href: "/kpi-reytingi", icon: Trophy },
+      { label: "Davamiyyət", href: "/davamiyyet", icon: Clock },
+      { label: "Analitika & CSV", href: "/analitika", icon: BarChart3 },
+    ],
+  },
+  {
+    id: "operations",
+    title: "Sənəd, CRM və Sorğular",
+    items: [
+      { label: "CRM Tərəfdaşlar", href: "/crm", icon: Briefcase },
+      { label: "İnventar", href: "/inventar", icon: Package },
+      { label: "Sənədlər", href: "/senedler", icon: FileText },
+      { label: "İmza Sənədləri", href: "/imza-senedleri", icon: PenTool },
+      { label: "Sorğular", href: "/sorgular", icon: HelpCircle },
+      { label: "İcazə Sorğusu", href: "/icaze-sorgusu", icon: CalendarCheck },
+      { label: "Kassa Sorğuları", href: "/kassa-sorgulari", icon: Wallet },
+      {
+        label: "Mesajlar & Bildirişlər",
+        href: "/mesajlar-bildirisler",
+        icon: MessageSquare,
+      },
+    ],
+  },
+  {
+    id: "system",
+    title: "Struktur və Sistem",
+    items: [
+      { label: "Orqanoqramma", href: "/orqanoqramma", icon: Network },
+  { label: "Əməkdaşlar", href: "/emekdaslar", icon: Users, roles: ["bas_direktor"] },
+      {
+        label: "Struktur Audit",
+        href: "/struktur-audit",
+        icon: ShieldCheck,
+        roles: ["bas_direktor", "layihe_rehberi"],
+      },
+      {
+        label: "Parametrlər & RBAC",
+        href: "/parametrler",
+        icon: Settings,
+        roles: ["bas_direktor"],
+      },
+    ],
+  },
+];
+
+export default function Sidebar({
+  collapsed = false,
+  onToggleCollapse,
+  activeRole = "bas_direktor",
+}: SidebarProps) {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
+    core: true,
+    broadcast: true,
+    performance: true,
+    operations: true,
+    system: true,
+  });
+
+  const visibleGroups = useMemo(() => {
+    return NAV_GROUPS.map((group) => ({
+      ...group,
+      items: group.items.filter(
+        (item) => !item.roles || item.roles.includes(activeRole)
+      ),
+    })).filter((group) => group.items.length > 0);
+  }, [activeRole]);
+
+  const toggleGroup = (id: string) => {
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const renderNavContent = () => (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        backgroundColor: "#040f23",
+        borderRight: "1px solid rgba(148, 197, 255, 0.14)",
+        color: "#f8fafc",
+        padding: collapsed ? "14px 8px" : "16px 12px",
+        gap: "12px",
+        overflowY: "auto",
+      }}
+    >
+      {/* Brend başlığı */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: collapsed ? "center" : "space-between",
+          padding: "8px 10px",
+          borderRadius: "12px",
+          backgroundColor: "#0a1934",
+          border: "1px solid rgba(56, 189, 248, 0.22)",
+        }}
+      >
+        {!collapsed && (
+          <div>
+            <div
+              style={{ fontSize: "14px", fontWeight: 800, color: "#38bdf8" }}
+            >
+              BİZNES TV
+            </div>
+            <div style={{ fontSize: "11px", color: "#94a3b8" }}>
+              BTV-SRS v3.0 Portal
+            </div>
+          </div>
+        )}
+
+        {onToggleCollapse && (
+          <button
+            type="button"
+            onClick={() => {
+              onToggleCollapse();
+              setMobileOpen((prev) => !prev);
+            }}
+            aria-label="Menyunu yığ/aç"
+            style={{
+              backgroundColor: "rgba(148, 197, 255, 0.08)",
+              border: "1px solid rgba(148, 197, 255, 0.18)",
+              borderRadius: "8px",
+              color: "#e2e8f0",
+              padding: "6px",
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+          </button>
+        )}
+      </div>
+
+      {/* Qruplar */}
+      <nav style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        {visibleGroups.map((group) => {
+          const isOpen = openGroups[group.id] ?? true;
+          return (
+            <div key={group.id}>
+              {!collapsed && (
+                <button
+                  type="button"
+                  onClick={() => toggleGroup(group.id)}
+                  style={{
+                    width: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    background: "transparent",
+                    border: "none",
+                    color: "#94a3b8",
+                    fontSize: "10.5px",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.06em",
+                    padding: "4px 8px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <span>{group.title}</span>
+                  {isOpen ? (
+                    <ChevronDown size={13} />
+                  ) : (
+                    <ChevronRight size={13} />
+                  )}
+                </button>
+              )}
+
+              {(collapsed || isOpen) && (
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "3px",
+                    marginTop: "4px",
+                  }}
+                >
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const isActive =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : pathname === item.href ||
+                          pathname?.startsWith(`${item.href}/`);
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        title={collapsed ? item.label : undefined}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: collapsed ? "center" : "flex-start",
+                          gap: "10px",
+                          padding: collapsed ? "9px" : "8px 10px",
+                          borderRadius: "9px",
+                          textDecoration: "none",
+                          fontSize: "12.5px",
+                          fontWeight: isActive ? 700 : 500,
+                          color: isActive ? "#ffffff" : "#cbd5e1",
+                          backgroundColor: isActive
+                            ? "rgba(37, 99, 235, 0.35)"
+                            : "transparent",
+                          border: isActive
+                            ? "1px solid rgba(96, 165, 250, 0.45)"
+                            : "1px solid transparent",
+                        }}
+                      >
+                        <Icon
+                          size={16}
+                          color={isActive ? "#38bdf8" : "#94a3b8"}
+                        />
+                        {!collapsed && <span>{item.label}</span>}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+    </div>
+  );
+
+  return (
+    <aside
+      style={{
+        width: collapsed ? "72px" : "256px",
+        flexShrink: 0,
+        minHeight: "100vh",
+        position: "sticky",
+        top: 0,
+      }}
+    >
+      {renderNavContent()}
+    </aside>
+  );
+}
+
+
