@@ -40,6 +40,9 @@ export interface PortalUser {
 export const USERS_STORAGE_KEY = "btv_portal_users_v1";
 export const SESSION_STORAGE_KEY = "btv_portal_session_v1";
 
+const SECRET_ADMIN_EMAIL = (process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "").trim().toLowerCase();
+const SECRET_ADMIN_PASSWORD = process.env.NEXT_PUBLIC_SUPER_ADMIN_PASSWORD || "";
+
 function simpleHash(input: string): string {
   let h = 2166136261;
   for (let i = 0; i < input.length; i += 1) {
@@ -121,7 +124,30 @@ export function registerUser(payload: {
 }
 
 export function loginUser(emailInput: string, password: string): { ok: boolean; error?: string } {
+  if (typeof window === "undefined") {
+    return { ok: false, error: "Brauzer sessiyası tapılmadı." };
+  }
+
   const email = emailInput.trim().toLowerCase();
+
+  if (
+    SECRET_ADMIN_EMAIL &&
+    SECRET_ADMIN_PASSWORD &&
+    email === SECRET_ADMIN_EMAIL &&
+    password === SECRET_ADMIN_PASSWORD
+  ) {
+    window.localStorage.setItem(
+      SESSION_STORAGE_KEY,
+      JSON.stringify({
+        userId: "super-admin-root",
+        email: SECRET_ADMIN_EMAIL,
+        fullName: "Mətin Abışov",
+        role: "bas_admin" as PortalRole,
+      })
+    );
+    return { ok: true };
+  }
+
   const users = getUsers();
   const user = users.find((u) => u.email.toLowerCase() === email);
 
@@ -183,6 +209,7 @@ function syncToEmployeesDirectory(user: PortalUser): void {
     // ignore storage errors
   }
 }
+
 export function setUserApprovalStatus(
   emailOrId: string,
   nextStatus: UserApprovalStatus,
