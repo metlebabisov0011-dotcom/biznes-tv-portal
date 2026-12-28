@@ -131,3 +131,47 @@ html[data-theme="light"] main textarea {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.55);
 }
+
+/* Bütün səhifələrdə light rejimdə tünd inline kart, cədvəl və input-ları aç */
+html[data-theme="light"] main section,
+html[data-theme="light"] main article,
+html[data-theme="light"] main table,
+html[data-theme="light"] main [class*="card"],
+html[data-theme="light"] main [class*="panel"],
+html[data-theme="light"] main [class*="box"] {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] main thead,
+html[data-theme="light"] main th {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] main tr,
+html[data-theme="light"] main td {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] main input,
+html[data-theme="light"] main select,
+html[data-theme="light"] main textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] main button[style*="background: rgb(10"],
+html[data-theme="light"] main button[style*="background-color: rgb(10"],
+html[data-theme="light"] main button[style*="#040f23"],
+html[data-theme="light"] main button[style*="#0a1934"] {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
