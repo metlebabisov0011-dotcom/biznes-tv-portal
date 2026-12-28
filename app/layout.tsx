@@ -76,8 +76,10 @@ export default function RootLayout({
   }, []);
 
   useEffect(() => {
-    applyPortalTheme(getSavedTheme());
+    const saved = getSavedTheme();
+    applyPortalTheme(saved || "light");
     syncFromSession();
+    setIsOpenMobile(false);
   }, [pathname, syncFromSession]);
 
   useEffect(() => {
@@ -120,7 +122,7 @@ export default function RootLayout({
   };
 
   const sidebarNode =
-    authReady && hasSession ? (
+    !isAuthPage && authReady && hasSession ? (
       <Sidebar
         isMobile={false}
         isOpenMobile={isOpenMobile}
@@ -134,29 +136,28 @@ export default function RootLayout({
     ) : null;
 
   return (
-    <html lang="az" data-theme="dark" suppressHydrationWarning>
+    <html lang="az" data-theme="light" suppressHydrationWarning>
       <body
         style={{
           margin: 0,
-          backgroundColor: "var(--bg-page, #030b1a)",
-          color: "var(--text-primary, #f8fafc)",
+          backgroundColor: "var(--bg-page)",
+          color: "var(--text-primary)",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
         <PortalRoleContext.Provider value={value}>
-          {isAuthPage ? (
-            <PortalChrome sidebar={null}>
-              <div style={{ padding: "20px", minHeight: "100vh" }}>
-                <RouteGuard>{children}</RouteGuard>
-              </div>
-            </PortalChrome>
-          ) : (
-            <PortalChrome sidebar={sidebarNode}>
-              <div style={{ padding: "20px", position: "relative", zIndex: 1 }}>
-                <RouteGuard>{children}</RouteGuard>
-              </div>
-            </PortalChrome>
-          )}
+          <PortalChrome sidebar={sidebarNode}>
+            <div
+              style={{
+                padding: isAuthPage ? "20px" : "20px",
+                minHeight: isAuthPage ? "100vh" : undefined,
+                position: "relative",
+                zIndex: 1,
+              }}
+            >
+              <RouteGuard>{children}</RouteGuard>
+            </div>
+          </PortalChrome>
         </PortalRoleContext.Provider>
       </body>
     </html>
