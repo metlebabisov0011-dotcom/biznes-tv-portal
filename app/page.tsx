@@ -34,59 +34,59 @@ interface QuickModuleItem {
 }
 
 const QUICK_MODULES: QuickModuleItem[] = [
-  { title: "TapÅŸÄ±rÄ±qlar", href: "/tapsiriqlarim", meta: "Aktiv iÅŸlÉ™r", icon: CheckSquare },
-  { title: "YayÄ±m CÉ™dvÉ™li", href: "/yayim-cedveli", meta: "SRT / RTMP", icon: Radio },
-  { title: "Ã‡É™kiliÅŸlÉ™r", href: "/cekilisler", meta: "SahÉ™ planÄ±", icon: Video },
-  { title: "Ä°cazÉ™ SorÄŸusu", href: "/icaze-sorgusu", meta: "TÉ™sdiq axÄ±nÄ±", icon: CalendarCheck },
-  { title: "Kassa SorÄŸularÄ±", href: "/kassa-sorgulari", meta: "AZN nÉ™zarÉ™t", icon: Wallet },
-  { title: "MÉ™nim KPI", href: "/menim-kpi", meta: "ÅžÉ™xsi gÃ¶stÉ™rici", icon: TrendingUp },
-  { title: "SÉ™nÉ™dlÉ™r", href: "/senedler", meta: "Arxiv & imza", icon: FileText },
-  { title: "MÉ™lumat BazasÄ±", href: "/melumat-bazasi", meta: "TÉ™limatlar", icon: BookOpen },
+  { title: "Tapşırıqlar", href: "/tapsiriqlarim", meta: "Aktiv işlər", icon: CheckSquare },
+  { title: "Yayım Cədvəli", href: "/yayim-cedveli", meta: "SRT / RTMP", icon: Radio },
+  { title: "Çəkilişlər", href: "/cekilisler", meta: "Sahə planı", icon: Video },
+  { title: "İcazə Sorğusu", href: "/icaze-sorgusu", meta: "Təsdiq axını", icon: CalendarCheck },
+  { title: "Kassa Sorğuları", href: "/kassa-sorgulari", meta: "AZN nəzarət", icon: Wallet },
+  { title: "Mənim KPI", href: "/menim-kpi", meta: "Şəxsi göstərici", icon: TrendingUp },
+  { title: "Sənədlər", href: "/senedler", meta: "Arxiv & imza", icon: FileText },
+  { title: "Məlumat Bazası", href: "/melumat-bazasi", meta: "Təlimatlar", icon: BookOpen },
   { title: "Struktur Audit", href: "/struktur-audit", meta: "Yoxlama", icon: ShieldCheck },
-  { title: "ParametrlÉ™r", href: "/parametrler", meta: "RBAC", icon: Settings },
+  { title: "Parametrlər", href: "/parametrler", meta: "RBAC", icon: Settings },
 ];
 
 const KPI_CARDS = [
-  { label: "Aktiv TapÅŸÄ±rÄ±qlar", value: "12", delta: "+2 dÃ¼nÉ™nÉ™ nisbÉ™tÉ™n", accent: "#38bdf8" },
-  { label: "BugÃ¼nkÃ¼ Ã‡É™kiliÅŸlÉ™r", value: "3", delta: "1 sahÉ™dÉ™, 2 studiyada", accent: "#6ee7b7" },
-  { label: "GÃ¶zlÉ™yÉ™n SorÄŸular", value: "4", delta: "2 icazÉ™ Â· 2 kassa", accent: "#fcd34d" },
-  { label: "Orta KPI", value: "91%", delta: "+3% aylÄ±q dinamika", accent: "#93c5fd" },
+  { label: "Aktiv Tapşırıqlar", value: "12", delta: "+2 dünənə nisbətən", accent: "#0284c7" },
+  { label: "Bugünkü Çəkilişlər", value: "3", delta: "1 sahədə, 2 studiyada", accent: "#059669" },
+  { label: "Gözləyən Sorğular", value: "4", delta: "2 icazə · 2 kassa", accent: "#d97706" },
+  { label: "Orta KPI", value: "91%", delta: "+3% aylıq dinamika", accent: "#2563eb" },
 ];
 
 const AIR_QUEUE = [
   {
     code: "YAY-101",
     time: "12:00 - 13:00",
-    title: "Biznes vÉ™ Ä°qtisadiyyat â€” GÃ¼ndÃ¼z BuraxÄ±lÄ±ÅŸÄ±",
+    title: "Biznes və İqtisadiyyat — Gündüz Buraxılışı",
     protocol: "SRT + RTMP Rezerv",
-    status: "CanlÄ± EfirdÉ™",
+    status: "Canlı Efirdə",
   },
   {
     code: "YAY-102",
     time: "17:30 - 18:15",
-    title: "Aqro Biznes vÉ™ Regionlar â€” XÃ¼susi Ä°cmal",
+    title: "Aqro Biznes və Regionlar — Xüsusi İcmal",
     protocol: "vMix / SRT",
-    status: "PlanlaÅŸdÄ±rÄ±lÄ±b",
+    status: "Planlaşdırılıb",
   },
 ];
 
 const APPROVAL_QUEUE = [
   {
-    id: "ICZ-102",
-    label: "SaatlÄ±q icazÉ™ sorÄŸusu",
-    owner: "ÆmÉ™liyyat Koordinatoru",
+    id: "İCZ-102",
+    label: "Saatlıq icazə sorğusu",
+    owner: "Əməliyyat Koordinatoru",
     href: "/icaze-sorgusu",
   },
   {
     id: "KSS-102",
-    label: "SahÉ™ Ã§É™kiliÅŸi nÉ™qliyyat xÉ™rci (85 AZN)",
-    owner: "Nigar ÆlÉ™sgÉ™rova",
+    label: "Sahə çəkilişi nəqliyyat xərci (85 AZN)",
+    owner: "Nigar Ələsgərova",
     href: "/kassa-sorgulari",
   },
   {
-    id: "Ä°MZ-014",
-    label: "TÉ™rÉ™fdaÅŸ mÃ¼qavilÉ™si â€” elektron imza",
-    owner: "SÉ™nÉ™d dÃ¶vriyyÉ™si",
+    id: "İMZ-014",
+    label: "Tərəfdaş müqaviləsi — elektron imza",
+    owner: "Sənəd dövriyyəsi",
     href: "/imza-senedleri",
   },
 ];
@@ -95,8 +95,8 @@ export default function HomeDashboardPage() {
   const roleContext = usePortalRole() as unknown as RoleContextShape;
   const [clockText, setClockText] = useState<string>("");
 
-  const userName = roleContext.selectedStaff?.name ?? "MÉ™tin AbÄ±ÅŸov";
-  const userRole = roleContext.selectedStaff?.roleLabel ?? "Ä°T rÉ™hbÉ™r / BaÅŸ direktor";
+  const userName = roleContext.selectedStaff?.name ?? "Mətin Abışov";
+  const userRole = roleContext.selectedStaff?.roleLabel ?? "İT rəhbər / Baş direktor";
 
   useEffect(() => {
     const updateClock = () => {
@@ -110,7 +110,7 @@ export default function HomeDashboardPage() {
         hour: "2-digit",
         minute: "2-digit",
       });
-      setClockText(`${dateStr} Â· ${timeStr}`);
+      setClockText(`${dateStr} · ${timeStr}`);
     };
 
     updateClock();
@@ -119,15 +119,14 @@ export default function HomeDashboardPage() {
   }, []);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-      {/* Ãœst Komanda Paneli */}
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#0f172a" }}>
+      {/* Üst Komanda Paneli */}
       <section
         style={{
           padding: "20px 22px",
           borderRadius: "16px",
-          background:
-            "linear-gradient(135deg, rgba(10, 25, 52, 0.96) 0%, rgba(15, 42, 86, 0.72) 100%)",
-          border: "1px solid rgba(56, 189, 248, 0.25)",
+          background: "linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)",
+          border: "1px solid #cbd5e1",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -143,34 +142,34 @@ export default function HomeDashboardPage() {
               alignItems: "center",
               gap: "8px",
               fontSize: "11.5px",
-              color: "#7dd3fc",
+              color: "#0369a1",
               fontWeight: 700,
             }}
           >
-            <span>BTV-SRS v3.0 Â· OPERASÄ°YA MÆRKÆZÄ°</span>
+            <span>BTV-SRS v3.0 · OPERASİYA MƏRKƏZİ</span>
             <span
               style={{
                 padding: "2px 8px",
                 borderRadius: "999px",
-                backgroundColor: "rgba(239, 68, 68, 0.16)",
-                border: "1px solid rgba(239, 68, 68, 0.4)",
-                color: "#fca5a5",
+                backgroundColor: "#fef2f2",
+                border: "1px solid #fca5a5",
+                color: "#b91c1c",
                 fontSize: "10.5px",
               }}
             >
-              SRT / RTMP REZERV AKTÄ°V
+              SRT / RTMP REZERV AKTİV
             </span>
           </div>
 
-          <h1 style={{ margin: "6px 0 2px", fontSize: "21px", fontWeight: 800 }}>
-            XoÅŸ gÉ™ldin, {userName}
+          <h1 style={{ margin: "6px 0 2px", fontSize: "21px", fontWeight: 800, color: "#0f172a" }}>
+            Xoş gəldin, {userName}
           </h1>
 
           <p
             style={{
               margin: 0,
               fontSize: "12.5px",
-              color: "#94a3b8",
+              color: "#475569",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -180,9 +179,9 @@ export default function HomeDashboardPage() {
             <span>{userRole}</span>
             {clockText && (
               <>
-                <span>Â·</span>
+                <span>·</span>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                  <Clock size={13} color="#38bdf8" />
+                  <Clock size={13} color="#0284c7" />
                   {clockText}
                 </span>
               </>
@@ -207,7 +206,7 @@ export default function HomeDashboardPage() {
             }}
           >
             <Radio size={15} />
-            <span>Efir CÉ™dvÉ™li</span>
+            <span>Efir Cədvəli</span>
           </Link>
 
           <Link
@@ -221,18 +220,18 @@ export default function HomeDashboardPage() {
               textDecoration: "none",
               fontSize: "12.5px",
               fontWeight: 600,
-              color: "#e2e8f0",
-              backgroundColor: "rgba(4, 15, 35, 0.85)",
-              border: "1px solid rgba(148, 197, 255, 0.24)",
+              color: "#0f172a",
+              backgroundColor: "#ffffff",
+              border: "1px solid #cbd5e1",
             }}
           >
-            <span>TapÅŸÄ±rÄ±qlar</span>
+            <span>Tapşırıqlar</span>
             <ArrowUpRight size={15} />
           </Link>
         </div>
       </section>
 
-      {/* 4 KPI KartÄ± */}
+      {/* 4 KPI Kartı */}
       <section
         style={{
           display: "grid",
@@ -246,11 +245,11 @@ export default function HomeDashboardPage() {
             style={{
               padding: "15px 17px",
               borderRadius: "13px",
-              backgroundColor: "rgba(10, 25, 52, 0.84)",
-              border: "1px solid rgba(148, 197, 255, 0.16)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
             }}
           >
-            <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>{card.label}</div>
+            <div style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 600 }}>{card.label}</div>
             <div
               style={{
                 fontSize: "24px",
@@ -261,14 +260,14 @@ export default function HomeDashboardPage() {
             >
               {card.value}
             </div>
-            <div style={{ fontSize: "11.5px", color: "#cbd5e1", marginTop: "4px" }}>
+            <div style={{ fontSize: "11.5px", color: "#475569", marginTop: "4px" }}>
               {card.delta}
             </div>
           </div>
         ))}
       </section>
 
-      {/* Asimmetrik 2 SÃ¼tunlu Ä°ÅŸ MasasÄ± */}
+      {/* Asimmetrik 2 Sütunlu İş Masası */}
       <section
         style={{
           display: "grid",
@@ -276,13 +275,13 @@ export default function HomeDashboardPage() {
           gap: "14px",
         }}
       >
-        {/* Sol: Efir vÉ™ GÃ¼n NÉ™bzi */}
+        {/* Sol: Efir və Gün Nəbzi */}
         <div
           style={{
             padding: "16px 18px",
             borderRadius: "14px",
-            backgroundColor: "rgba(10, 25, 52, 0.86)",
-            border: "1px solid rgba(148, 197, 255, 0.16)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             display: "flex",
             flexDirection: "column",
             gap: "10px",
@@ -295,12 +294,12 @@ export default function HomeDashboardPage() {
               justifyContent: "space-between",
             }}
           >
-            <strong style={{ fontSize: "14px" }}>Efir vÉ™ GÃ¼n NÉ™bzi</strong>
+            <strong style={{ fontSize: "14px", color: "#0f172a" }}>Efir və Gün Nəbzi</strong>
             <Link
               href="/yayim-cedveli"
-              style={{ fontSize: "12px", color: "#38bdf8", textDecoration: "none" }}
+              style={{ fontSize: "12px", color: "#2563eb", textDecoration: "none", fontWeight: 600 }}
             >
-              HamÄ±sÄ±na bax
+              Hamısına bax
             </Link>
           </div>
 
@@ -310,11 +309,11 @@ export default function HomeDashboardPage() {
               style={{
                 padding: "12px 14px",
                 borderRadius: "10px",
-                backgroundColor: "var(--bg-card, #ffffff)",
+                backgroundColor: "#f8fafc",
                 border:
-                  slot.status === "CanlÄ± EfirdÉ™"
-                    ? "1px solid rgba(239, 68, 68, 0.45)"
-                    : "1px solid rgba(148, 197, 255, 0.14)",
+                  slot.status === "Canlı Efirdə"
+                    ? "1px solid #fca5a5"
+                    : "1px solid #e2e8f0",
                 display: "flex",
                 flexDirection: "column",
                 gap: "4px",
@@ -329,37 +328,34 @@ export default function HomeDashboardPage() {
                   fontSize: "11.5px",
                 }}
               >
-                <span style={{ color: "#38bdf8", fontWeight: 700 }}>
-                  {slot.code} Â· {slot.time}
+                <span style={{ color: "#0369a1", fontWeight: 700 }}>
+                  {slot.code} · {slot.time}
                 </span>
                 <span
                   style={{
                     padding: "1px 8px",
                     borderRadius: "999px",
-                    backgroundColor:
-                      slot.status === "CanlÄ± EfirdÉ™"
-                        ? "rgba(239, 68, 68, 0.18)"
-                        : "rgba(56, 189, 248, 0.14)",
-                    color: slot.status === "CanlÄ± EfirdÉ™" ? "#fca5a5" : "#7dd3fc",
+                    backgroundColor: slot.status === "Canlı Efirdə" ? "#fee2e2" : "#e0f2fe",
+                    color: slot.status === "Canlı Efirdə" ? "#b91c1c" : "#0369a1",
                     fontWeight: 600,
                   }}
                 >
                   {slot.status}
                 </span>
               </div>
-              <div style={{ fontSize: "13.5px", fontWeight: 700 }}>{slot.title}</div>
-              <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>{slot.protocol}</div>
+              <div style={{ fontSize: "13.5px", fontWeight: 700, color: "#0f172a" }}>{slot.title}</div>
+              <div style={{ fontSize: "11.5px", color: "#64748b" }}>{slot.protocol}</div>
             </div>
           ))}
         </div>
 
-        {/* SaÄŸ: TÉ™sdiq NÃ¶vbÉ™si */}
+        {/* Sağ: Təsdiq Növbəsi */}
         <div
           style={{
             padding: "16px 18px",
             borderRadius: "14px",
-            backgroundColor: "rgba(10, 25, 52, 0.86)",
-            border: "1px solid rgba(148, 197, 255, 0.16)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             display: "flex",
             flexDirection: "column",
             gap: "10px",
@@ -372,12 +368,12 @@ export default function HomeDashboardPage() {
               justifyContent: "space-between",
             }}
           >
-            <strong style={{ fontSize: "14px" }}>TÉ™sdiq NÃ¶vbÉ™si</strong>
+            <strong style={{ fontSize: "14px", color: "#0f172a" }}>Təsdiq Növbəsi</strong>
             <Link
               href="/sorgular"
-              style={{ fontSize: "12px", color: "#38bdf8", textDecoration: "none" }}
+              style={{ fontSize: "12px", color: "#2563eb", textDecoration: "none", fontWeight: 600 }}
             >
-              SorÄŸular
+              Sorğular
             </Link>
           </div>
 
@@ -389,9 +385,9 @@ export default function HomeDashboardPage() {
                 padding: "11px 13px",
                 borderRadius: "10px",
                 textDecoration: "none",
-                color: "var(--text-primary, #0f172a)",
-                backgroundColor: "var(--bg-card, #ffffff)",
-                border: "1px solid rgba(148, 197, 255, 0.14)",
+                color: "#0f172a",
+                backgroundColor: "#f8fafc",
+                border: "1px solid #e2e8f0",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -399,21 +395,21 @@ export default function HomeDashboardPage() {
               }}
             >
               <div>
-                <div style={{ fontSize: "11px", color: "#fcd34d", fontWeight: 700 }}>
+                <div style={{ fontSize: "11px", color: "#b45309", fontWeight: 700 }}>
                   {item.id}
                 </div>
-                <div style={{ fontSize: "13px", fontWeight: 600, marginTop: "2px" }}>
+                <div style={{ fontSize: "13px", fontWeight: 600, marginTop: "2px", color: "#0f172a" }}>
                   {item.label}
                 </div>
-                <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>{item.owner}</div>
+                <div style={{ fontSize: "11.5px", color: "#64748b" }}>{item.owner}</div>
               </div>
-              <ArrowUpRight size={15} color="#94a3b8" />
+              <ArrowUpRight size={15} color="#64748b" />
             </Link>
           ))}
         </div>
       </section>
 
-      {/* SÃ¼rÉ™tli Modul XÉ™ritÉ™si */}
+      {/* Sürətli Modul Xəritəsi */}
       <section
         style={{
           display: "grid",
@@ -431,9 +427,9 @@ export default function HomeDashboardPage() {
                 padding: "14px 15px",
                 borderRadius: "12px",
                 textDecoration: "none",
-                color: "var(--text-primary, #0f172a)",
-                backgroundColor: "rgba(10, 25, 52, 0.78)",
-                border: "1px solid rgba(148, 197, 255, 0.15)",
+                color: "#0f172a",
+                backgroundColor: "#ffffff",
+                border: "1px solid #e2e8f0",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -441,12 +437,12 @@ export default function HomeDashboardPage() {
               }}
             >
               <div>
-                <div style={{ fontSize: "13.5px", fontWeight: 700 }}>{mod.title}</div>
-                <div style={{ fontSize: "11.5px", color: "#94a3b8", marginTop: "2px" }}>
+                <div style={{ fontSize: "13.5px", fontWeight: 700, color: "#0f172a" }}>{mod.title}</div>
+                <div style={{ fontSize: "11.5px", color: "#64748b", marginTop: "2px" }}>
                   {mod.meta}
                 </div>
               </div>
-              <Icon size={17} color="#38bdf8" />
+              <Icon size={17} color="#2563eb" />
             </Link>
           );
         })}
@@ -454,5 +450,3 @@ export default function HomeDashboardPage() {
     </div>
   );
 }
-
-
