@@ -59,6 +59,14 @@ interface AuditItem {
   time: string;
 }
 
+const ROLE_OPTIONS: { value: PortalRole; label: string }[] = [
+  { value: "bas_admin", label: "Baş direktor / İT rəhbər" },
+  { value: "bas_direktor", label: "Baş direktor" },
+  { value: "layihe_rehberi", label: "Layihə rəhbəri" },
+  { value: "koordinator", label: "Koordinator" },
+  { value: "emekdas", label: "Əməkdaş" },
+];
+
 const DEFAULT_EMPLOYEES: Employee[] = [
   {
     id: "1",
@@ -163,7 +171,9 @@ function mergeWithRegisteredUsers(baseList: Employee[]): Employee[] {
             ? "Yeni qeydiyyat — təsdiq gözləyir"
             : mappedStatus === "active"
               ? undefined
-              : "Giriş bağlıdır",
+              : mappedStatus === "archived"
+                ? "Arxivə atılıb"
+                : "Giriş bağlıdır",
         complaints: [],
         profile: u.profile,
       });
@@ -187,10 +197,9 @@ export default function EmekdaslarPage() {
   const [hydrated, setHydrated] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<
-    "list" | "attendance" | "status" | "complaints" | "audit"
+    "list" | "attendance" | "status" | "complaints" | "archive" | "audit"
   >("list");
   const [search, setSearch] = useState("");
-  const [showArchived, setShowArchived] = useState(false);
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   const [msg, setMsg] = useState("");
@@ -239,11 +248,27 @@ export default function EmekdaslarPage() {
     [employees, selectedId]
   );
 
+  const activeCount = useMemo(
+    () => employees.filter((x) => x.status !== "archived").length,
+    [employees]
+  );
+
+  const archivedCount = useMemo(
+    () => employees.filter((x) => x.status === "archived").length,
+    [employees]
+  );
+
   const visibleList = useMemo(() => {
     return employees.filter((x) => {
-      if (!showArchived && x.status === "archived") return false;
+      if (activeTab === "archive") {
+        if (x.status !== "archived") return false;
+      } else {
+        if (x.status === "archived") return false;
+      }
+
       if (activeTab === "status" && x.status === "active") return false;
       if (activeTab === "complaints" && x.complaints.length === 0) return false;
+
       const q = search.trim().toLowerCase();
       if (!q) return true;
       return (
@@ -254,7 +279,7 @@ export default function EmekdaslarPage() {
         (x.profile?.finCode || "").toLowerCase().includes(q)
       );
     });
-  }, [employees, search, showArchived, activeTab]);
+  }, [employees, search, activeTab]);
 
   function addAudit(who: string, action: string, r?: string) {
     setAudits((prev) => [
@@ -286,11 +311,7 @@ export default function EmekdaslarPage() {
       )
     );
 
-    setUserApprovalStatus(
-      selected.email,
-      nextStatus === "active" ? "active" : nextStatus,
-      selected.role
-    );
+    setUserApprovalStatus(selected.email, nextStatus, selected.role);
 
     const label =
       nextStatus === "suspended"
@@ -301,6 +322,10 @@ export default function EmekdaslarPage() {
     addAudit(selected.fullName, label, nextReason);
     setReason("");
     setMsg(`${selected.fullName}: ${label}`);
+
+    if (nextStatus === "archived" && activeTab !== "archive") {
+      setSelectedId(null);
+    }
   }
 
   function approveRegistration() {
@@ -321,18 +346,16 @@ export default function EmekdaslarPage() {
     setMsg(`${selected.fullName} üçün qeydiyyat təsdiqləndi və giriş açıldı.`);
   }
 
-  function changeRole(nextRole: PortalRole) {
-    if (!selected) return;
+  function changeRole(emp: Employee, nextRole: PortalRole) {
+    const nextRoleLabel = getRoleLabel(nextRole);
     setEmployees((prev) =>
-      prev.map((x) => (x.id === selected.id ? { ...x, role: nextRole } : x))
+      prev.map((x) =>
+        x.id === emp.id ? { ...x, role: nextRole, position: nextRoleLabel } : x
+      )
     );
-    setUserApprovalStatus(
-      selected.email,
-      selected.status === "active" ? "active" : "pending",
-      nextRole
-    );
-    addAudit(selected.fullName, `Rol -> ${getRoleLabel(nextRole)}`);
-    setMsg(`Rol dəyişdirildi: ${getRoleLabel(nextRole)}`);
+    setUserApprovalStatus(emp.email, emp.status, nextRole);
+    addAudit(emp.fullName, `Rol -> ${nextRoleLabel}`);
+    setMsg(`${emp.fullName}: rol dəyişdirildi (${nextRoleLabel})`);
   }
 
   function closeComplaint(complaintId: string) {
@@ -360,23 +383,15 @@ export default function EmekdaslarPage() {
     <RoleGuard role="bas_admin" requiredLevel="full">
       <div className="emp-page">
         <div className="emp-header">
-          <div className="emp-header-top">
+          <div className="emp-header-top" style={{ flexWrap: "wrap", gap: 12 }}>
             <div>
               <h1 className="emp-title">Əməkdaşlar</h1>
               <p className="emp-subtitle">
-                {employees.length} əməkdaş · Baş Direktor / İT rəhbər
+                {activeCount} aktiv · {archivedCount} arxiv · Baş Direktor / İT rəhbər
               </p>
             </div>
-            <div className="emp-actions">
+            <div className="emp-actions" style={{ flexWrap: "wrap" }}>
               <ThemeToggle />
-              <button
-                type="button"
-                onClick={() => setShowArchived((v) => !v)}
-                className="emp-btn-outline"
-              >
-                <Archive size={14} />
-                {showArchived ? "Arxivi gizlə" : "Arxivi göstər"}
-              </button>
               <div className="emp-search-wrap">
                 <Search size={14} className="emp-search-icon" />
                 <input
@@ -389,12 +404,13 @@ export default function EmekdaslarPage() {
             </div>
           </div>
 
-          <div className="emp-tabs">
+          <div className="emp-tabs" style={{ overflowX: "auto", flexWrap: "nowrap" }}>
             {[
-              ["list", "Siyahı"],
+              ["list", `Siyahı (${activeCount})`],
               ["attendance", "Davamiyyət"],
               ["status", "Hesabat statusu"],
               ["complaints", "Şikayətlər"],
+              ["archive", `Arxiv (${archivedCount})`],
               ["audit", "Audit"],
             ].map(([key, label]) => (
               <button
@@ -402,6 +418,7 @@ export default function EmekdaslarPage() {
                 type="button"
                 onClick={() => setActiveTab(key as typeof activeTab)}
                 className={`emp-tab ${activeTab === key ? "active" : ""}`}
+                style={{ whiteSpace: "nowrap" }}
               >
                 {label}
               </button>
@@ -470,101 +487,130 @@ export default function EmekdaslarPage() {
               )}
             </div>
           ) : (
-            <div className="emp-card">
-              <table className="emp-table">
-                <thead>
-                  <tr>
-                    <th>Əməkdaş</th>
-                    <th>Departament</th>
-                    <th>Bu gün</th>
-                    <th>İş yükü</th>
-                    <th style={{ textAlign: "right" }}>Ətraflı</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {visibleList.map((emp) => {
-                    const totalTasks = Math.max(
-                      1,
-                      (emp.activeTasks || 0) + (emp.completedTasks || 0)
-                    );
-                    const pct = Math.min(
-                      100,
-                      Math.round(((emp.completedTasks || 0) / totalTasks) * 100)
-                    );
-                    return (
-                      <tr key={emp.id}>
-                        <td>
-                          <div className="emp-user">
-                            <div className="emp-avatar">
-                              {initials(emp.fullName)}
-                            </div>
-                            <div>
-                              <div className="emp-name">{emp.fullName}</div>
-                              <div className="emp-meta">
-                                <span>{emp.position}</span>
-                                <span className="emp-badge-role">
-                                  {getRoleLabel(emp.role)}
-                                </span>
-                                {emp.status !== "active" && (
-                                  <span className="emp-badge-danger">
-                                    {emp.status === "suspended"
-                                      ? "Təsdiq / Giriş bağlı"
-                                      : "Arxiv"}
-                                  </span>
-                                )}
+            <div className="emp-card" style={{ overflowX: "auto" }}>
+              {visibleList.length === 0 ? (
+                <div
+                  style={{
+                    padding: 24,
+                    fontSize: 13,
+                    color: "var(--text-secondary, #94a3b8)",
+                    textAlign: "center",
+                  }}
+                >
+                  {activeTab === "archive"
+                    ? "Arxivdə əməkdaş yoxdur."
+                    : "Axtarışa uyğun əməkdaş tapılmadı."}
+                </div>
+              ) : (
+                <table className="emp-table" style={{ minWidth: 680 }}>
+                  <thead>
+                    <tr>
+                      <th>Əməkdaş</th>
+                      <th>Rol</th>
+                      <th>Departament</th>
+                      <th>Bu gün</th>
+                      <th>İş yükü</th>
+                      <th style={{ textAlign: "right" }}>Ətraflı</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleList.map((emp) => {
+                      const totalTasks = Math.max(
+                        1,
+                        (emp.activeTasks || 0) + (emp.completedTasks || 0)
+                      );
+                      const pct = Math.min(
+                        100,
+                        Math.round(((emp.completedTasks || 0) / totalTasks) * 100)
+                      );
+                      return (
+                        <tr key={emp.id}>
+                          <td>
+                            <div className="emp-user">
+                              <div className="emp-avatar">
+                                {initials(emp.fullName)}
+                              </div>
+                              <div>
+                                <div className="emp-name">{emp.fullName}</div>
+                                <div className="emp-meta">
+                                  <span>{emp.position}</span>
+                                  {emp.status !== "active" && (
+                                    <span className="emp-badge-danger">
+                                      {emp.status === "suspended"
+                                        ? "Təsdiq / Giriş bağlı"
+                                        : "Arxiv"}
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        </td>
-                        <td>
-                          <span className="emp-badge-dept">
-                            {emp.department || "Ümumi"}
-                          </span>
-                        </td>
-                        <td
-                          style={{
-                            color: "var(--text-secondary, #94a3b8)",
-                            fontSize: 12,
-                            fontWeight: 500,
-                          }}
-                        >
-                          {activeTab === "attendance"
-                            ? emp.schedule && emp.schedule !== "-"
-                              ? `Qeyd: ${emp.schedule}`
-                              : "Giriş qeydi yoxdur"
-                            : emp.schedule || "-"}
-                        </td>
-                        <td>
-                          <div className="emp-workload">
-                            <span className="emp-active-cnt">
-                              {emp.activeTasks || 0} AKTİV
+                          </td>
+                          <td>
+                            <select
+                              value={emp.role}
+                              onChange={(e) =>
+                                changeRole(emp, e.target.value as PortalRole)
+                              }
+                              className="emp-select"
+                              style={{ minWidth: 165, padding: "5px 8px", fontSize: 12 }}
+                            >
+                              {ROLE_OPTIONS.map((opt) => (
+                                <option key={opt.value} value={opt.value}>
+                                  {opt.label}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td>
+                            <span className="emp-badge-dept">
+                              {emp.department || "Ümumi"}
                             </span>
-                            <div className="emp-bar">
-                              <div
-                                className="emp-bar-fill"
-                                style={{ width: `${pct}%` }}
-                              />
-                            </div>
-                            <span className="emp-done-cnt">
-                              {emp.completedTasks || 0} BİTMİŞ
-                            </span>
-                          </div>
-                        </td>
-                        <td style={{ textAlign: "right" }}>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedId(emp.id)}
-                            className="emp-link-btn"
+                          </td>
+                          <td
+                            style={{
+                              color: "var(--text-secondary, #94a3b8)",
+                              fontSize: 12,
+                              fontWeight: 500,
+                            }}
                           >
-                            Ətraflı bax
-                            <ChevronRight size={14} />
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                            {activeTab === "attendance"
+                              ? emp.schedule && emp.schedule !== "-"
+                                ? `Qeyd: ${emp.schedule}`
+                                : "Giriş qeydi yoxdur"
+                              : emp.schedule || "-"}
+                          </td>
+                          <td>
+                            <div className="emp-workload">
+                              <span className="emp-active-cnt">
+                                {emp.activeTasks || 0} AKTİV
+                              </span>
+                              <div className="emp-bar">
+                                <div
+                                  className="emp-bar-fill"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                              <span className="emp-done-cnt">
+                                {emp.completedTasks || 0} BİTMİŞ
+                              </span>
+                            </div>
+                          </td>
+                          <td style={{ textAlign: "right" }}>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedId(emp.id)}
+                              className="emp-link-btn"
+                            >
+                              Ətraflı bax
+                              <ChevronRight size={14} />
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
             </div>
           )}
         </div>
@@ -630,14 +676,16 @@ export default function EmekdaslarPage() {
                 </label>
                 <select
                   value={selected.role}
-                  onChange={(e) => changeRole(e.target.value as PortalRole)}
+                  onChange={(e) =>
+                    changeRole(selected, e.target.value as PortalRole)
+                  }
                   className="emp-select"
                 >
-                  <option value="bas_admin">Baş direktor / İT rəhbər</option>
-                  <option value="bas_direktor">Baş direktor</option>
-                  <option value="layihe_rehberi">Layihə rəhbəri</option>
-                  <option value="koordinator">Koordinator</option>
-                  <option value="emekdas">Əməkdaş</option>
+                  {ROLE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
