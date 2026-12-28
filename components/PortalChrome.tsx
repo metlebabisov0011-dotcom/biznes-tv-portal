@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -35,11 +35,11 @@ export function usePortalRole(): RoleContextValue {
       onChangeStaffId: () => {},
       selectedStaff: {
         id: "user-1",
-        name: "Mətin Abışov",
+        name: "MÉ™tin AbÄ±ÅŸov",
         role: "emekdas",
-        position: "Əməkdaş",
+        position: "ÆmÉ™kdaÅŸ",
       },
-      userName: "Mətin Abışov",
+      userName: "MÉ™tin AbÄ±ÅŸov",
       isChair: false,
       sessionEmail: null,
       hasSession: false,
@@ -92,7 +92,7 @@ export function PortalChrome({
           minHeight: "100vh",
           width: "100%",
           overflowX: "clip",
-          background: "var(--bg-page, #030b1a)",
+          background: "var(--bg-page, #f5f7fb)",
           color: "var(--text-primary, #f1f5f9)",
         }}
       >
@@ -179,7 +179,7 @@ export function PortalChrome({
             }}
           >
             <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.4 }}>
-              BİZNES TV PORTAL
+              BÄ°ZNES TV PORTAL
             </span>
             <button
               type="button"
@@ -199,7 +199,7 @@ export function PortalChrome({
               }}
             >
               {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
-              <span>{mobileMenuOpen ? "Bağla" : "Menyu"}</span>
+              <span>{mobileMenuOpen ? "BaÄŸla" : "Menyu"}</span>
             </button>
           </div>
         )}
@@ -211,3 +211,5 @@ export function PortalChrome({
     </div>
   );
 }
+
+
