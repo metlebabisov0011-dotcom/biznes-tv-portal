@@ -85,17 +85,17 @@ export default function KpiPage() {
           gap: "12px",
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <TrendingUp size={20} color="#38bdf8" />
+          <TrendingUp size={20} color="#0369a1" />
           <div>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               Mənim KPI — {selectedStaff?.name || "Mətin Abışov"}
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               Çəkili performans göstəriciləri və icra səviyyəsi
             </p>
           </div>
@@ -106,7 +106,7 @@ export default function KpiPage() {
             borderRadius: "10px",
             backgroundColor: "rgba(16, 185, 129, 0.14)",
             border: "1px solid rgba(16, 185, 129, 0.35)",
-            color: "#6ee7b7",
+            color: "#047857",
             fontWeight: 700,
             fontSize: "14px",
           }}
@@ -126,12 +126,12 @@ export default function KpiPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Aktiv Göstərici</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#38bdf8", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Aktiv Göstərici</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#0369a1", marginTop: "4px" }}>
             {items.length}
           </div>
         </div>
@@ -139,12 +139,12 @@ export default function KpiPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ümumi Çəki</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#a5b4fc", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ümumi Çəki</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#4338ca", marginTop: "4px" }}>
             {items.reduce((a, b) => a + b.weight, 0)}%
           </div>
         </div>
@@ -152,12 +152,12 @@ export default function KpiPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Hədəf Səviyyəsi</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#6ee7b7", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Hədəf Səviyyəsi</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#047857", marginTop: "4px" }}>
             100%
           </div>
         </div>
@@ -168,13 +168,13 @@ export default function KpiPage() {
           display: "flex",
           alignItems: "center",
           gap: "8px",
-          backgroundColor: "#061124",
-          border: "1px solid rgba(148, 197, 255, 0.2)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           borderRadius: "10px",
           padding: "8px 12px",
         }}
       >
-        <Search size={15} color="#94a3b8" />
+        <Search size={15} color="#64748b" />
         <input
           type="text"
           value={search}
@@ -184,7 +184,7 @@ export default function KpiPage() {
             width: "100%",
             background: "transparent",
             border: "none",
-            color: "#ffffff",
+            color: "#001a4d",
             fontSize: "12.5px",
             outline: "none",
           }}
@@ -198,8 +198,8 @@ export default function KpiPage() {
             style={{
               padding: "16px 18px",
               borderRadius: "14px",
-              backgroundColor: "rgba(10, 25, 52, 0.88)",
-              border: "1px solid rgba(148, 197, 255, 0.16)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -209,10 +209,10 @@ export default function KpiPage() {
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#38bdf8" }}>
+                <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#0369a1" }}>
                   {item.id}
                 </span>
-                <span style={{ fontSize: "12px", color: "#94a3b8" }}>
+                <span style={{ fontSize: "12px", color: "#64748b" }}>
                   {item.category} · {item.period} · Çəki: {item.weight}%
                 </span>
               </div>
@@ -220,8 +220,8 @@ export default function KpiPage() {
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <Target size={15} color="#38bdf8" />
-              <span style={{ fontSize: "12.5px", color: "#cbd5e1" }}>İcra (%):</span>
+              <Target size={15} color="#0369a1" />
+              <span style={{ fontSize: "12.5px", color: "#334155" }}>İcra (%):</span>
               <input
                 type="number"
                 min={0}
@@ -231,9 +231,9 @@ export default function KpiPage() {
                 style={{
                   width: "76px",
                   borderRadius: "8px",
-                  border: "1px solid rgba(148, 197, 255, 0.25)",
-                  backgroundColor: "#040e20",
-                  color: "#ffffff",
+                  border: "1px solid #e2e8f0",
+                  backgroundColor: "#ffffff",
+                  color: "#001a4d",
                   padding: "6px 8px",
                   fontSize: "13px",
                 }}

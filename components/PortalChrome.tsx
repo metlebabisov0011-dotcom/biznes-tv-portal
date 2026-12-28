@@ -35,11 +35,11 @@ export function usePortalRole(): RoleContextValue {
       onChangeStaffId: () => {},
       selectedStaff: {
         id: "user-1",
-        name: "MÉ™tin AbÄ±ÅŸov",
+        name: "Mətin Abışov",
         role: "emekdas",
         position: "ÆmÉ™kdaÅŸ",
       },
-      userName: "MÉ™tin AbÄ±ÅŸov",
+      userName: "Mətin Abışov",
       isChair: false,
       sessionEmail: null,
       hasSession: false,
@@ -173,13 +173,14 @@ export function PortalChrome({
               alignItems: "center",
               justifyContent: "space-between",
               padding: "10px 14px",
-              backgroundColor: "rgba(4, 15, 35, 0.94)",
+              color: "#ffffff",
+              backgroundColor: "#001a4d",
               borderBottom: "1px solid rgba(148, 197, 255, 0.16)",
               backdropFilter: "blur(8px)",
             }}
           >
             <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.4 }}>
-              BÄ°ZNES TV PORTAL
+              BİZNES TV PORTAL
             </span>
             <button
               type="button"
@@ -199,7 +200,7 @@ export function PortalChrome({
               }}
             >
               {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
-              <span>{mobileMenuOpen ? "BaÄŸla" : "Menyu"}</span>
+              <span>{mobileMenuOpen ? "Bağla" : "Menyu"}</span>
             </button>
           </div>
         )}

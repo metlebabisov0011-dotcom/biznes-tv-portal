@@ -40,19 +40,19 @@ function signBadgeStyle(status: SignStatus): React.CSSProperties {
     case "İmzalandı":
       return {
         backgroundColor: "rgba(16, 185, 129, 0.16)",
-        color: "#6ee7b7",
+        color: "#047857",
         border: "1px solid rgba(16, 185, 129, 0.35)",
       };
     case "İmtina edildi":
       return {
         backgroundColor: "rgba(239, 68, 68, 0.16)",
-        color: "#fca5a5",
+        color: "#b91c1c",
         border: "1px solid rgba(239, 68, 68, 0.35)",
       };
     default:
       return {
         backgroundColor: "rgba(245, 158, 11, 0.16)",
-        color: "#fcd34d",
+        color: "#b45309",
         border: "1px solid rgba(245, 158, 11, 0.35)",
       };
   }
@@ -159,8 +159,8 @@ export default function SignatureDocumentsPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -181,13 +181,13 @@ export default function SignatureDocumentsPage() {
               justifyContent: "center",
             }}
           >
-            <FileSignature size={19} color="#38bdf8" />
+            <FileSignature size={19} color="#0369a1" />
           </div>
           <div>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               İmza Sənədləri
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               BTV-SRS v3.0 · Təsdiq və imza gözləyən rəsmi sənədlərin idarəsi
             </p>
           </div>
@@ -206,16 +206,16 @@ export default function SignatureDocumentsPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ümumi Sənəd</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ümumi Sənəd</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#38bdf8",
+              color: "#0369a1",
               marginTop: "4px",
             }}
           >
@@ -227,16 +227,16 @@ export default function SignatureDocumentsPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>İmza Gözləyir</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>İmza Gözləyir</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#fcd34d",
+              color: "#b45309",
               marginTop: "4px",
             }}
           >
@@ -248,16 +248,16 @@ export default function SignatureDocumentsPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>İmzalandı</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>İmzalandı</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#6ee7b7",
+              color: "#047857",
               marginTop: "4px",
             }}
           >
@@ -269,16 +269,16 @@ export default function SignatureDocumentsPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>İmtina Edildi</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>İmtina Edildi</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#fca5a5",
+              color: "#b91c1c",
               marginTop: "4px",
             }}
           >
@@ -296,8 +296,8 @@ export default function SignatureDocumentsPage() {
           gap: "10px",
           padding: "14px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <input
@@ -307,9 +307,9 @@ export default function SignatureDocumentsPage() {
           placeholder="Sənədin adı *"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -321,9 +321,9 @@ export default function SignatureDocumentsPage() {
           placeholder="Sənəd nömrəsi (məs. MR-01)"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -333,9 +333,9 @@ export default function SignatureDocumentsPage() {
           onChange={(e) => setSignerName(e.target.value)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -353,9 +353,9 @@ export default function SignatureDocumentsPage() {
           placeholder="Qeyd / İzahat"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -392,8 +392,8 @@ export default function SignatureDocumentsPage() {
           justifyContent: "space-between",
           padding: "12px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -402,13 +402,13 @@ export default function SignatureDocumentsPage() {
             alignItems: "center",
             gap: "8px",
             flex: "1 1 240px",
-            backgroundColor: "#061124",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: "9px",
             padding: "7px 11px",
           }}
         >
-          <Search size={15} color="#94a3b8" />
+          <Search size={15} color="#64748b" />
           <input
             type="text"
             value={search}
@@ -418,7 +418,7 @@ export default function SignatureDocumentsPage() {
               width: "100%",
               background: "transparent",
               border: "none",
-              color: "#ffffff",
+              color: "#001a4d",
               fontSize: "12.5px",
               outline: "none",
             }}
@@ -430,9 +430,9 @@ export default function SignatureDocumentsPage() {
           onChange={(e) => setStatusFilter(e.target.value)}
           style={{
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#061124",
-            color: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "7px 10px",
             fontSize: "12.5px",
           }}
@@ -452,8 +452,8 @@ export default function SignatureDocumentsPage() {
             style={{
               padding: "16px 18px",
               borderRadius: "12px",
-              backgroundColor: "rgba(10, 25, 52, 0.88)",
-              border: "1px solid rgba(148, 197, 255, 0.16)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -467,7 +467,7 @@ export default function SignatureDocumentsPage() {
                   style={{
                     fontSize: "11.5px",
                     fontWeight: 700,
-                    color: "#38bdf8",
+                    color: "#0369a1",
                     backgroundColor: "rgba(56, 189, 248, 0.12)",
                     padding: "2px 8px",
                     borderRadius: "6px",
@@ -492,12 +492,12 @@ export default function SignatureDocumentsPage() {
                 {doc.title}
               </div>
 
-              <div style={{ fontSize: "12px", color: "#94a3b8" }}>
-                İmzalayan: <strong style={{ color: "#e2e8f0" }}>{doc.signerName}</strong> · Yaradılıb: {doc.createdAt}
+              <div style={{ fontSize: "12px", color: "#64748b" }}>
+                İmzalayan: <strong style={{ color: "#001a4d" }}>{doc.signerName}</strong> · Yaradılıb: {doc.createdAt}
                 {doc.signedAt ? ` · İmza vaxtı: ${doc.signedAt}` : ""}
               </div>
 
-              <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "2px" }}>
+              <div style={{ fontSize: "12px", color: "#334155", marginTop: "2px" }}>
                 {doc.note}
               </div>
             </div>
@@ -514,7 +514,7 @@ export default function SignatureDocumentsPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(16, 185, 129, 0.35)",
                   backgroundColor: "rgba(16, 185, 129, 0.14)",
-                  color: "#6ee7b7",
+                  color: "#047857",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}
@@ -534,7 +534,7 @@ export default function SignatureDocumentsPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(245, 158, 11, 0.35)",
                   backgroundColor: "rgba(245, 158, 11, 0.14)",
-                  color: "#fcd34d",
+                  color: "#b45309",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}
@@ -554,7 +554,7 @@ export default function SignatureDocumentsPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(239, 68, 68, 0.35)",
                   backgroundColor: "rgba(239, 68, 68, 0.14)",
-                  color: "#fca5a5",
+                  color: "#b91c1c",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}

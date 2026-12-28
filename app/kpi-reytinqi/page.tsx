@@ -151,8 +151,8 @@ export default function KpiRankingPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -174,13 +174,13 @@ export default function KpiRankingPage() {
               flexShrink: 0,
             }}
           >
-            <Trophy size={19} color="#38bdf8" />
+            <Trophy size={19} color="#0369a1" />
           </div>
           <div style={{ minWidth: 0 }}>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               KPI Reytinqi
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               BTV-SRS v3.0 · Əməkdaşlar üzrə performans sıralaması və bal bölgüsü
             </p>
           </div>
@@ -196,9 +196,9 @@ export default function KpiRankingPage() {
               gap: "6px",
               padding: "8px 12px",
               borderRadius: "9px",
-              border: "1px solid rgba(148, 197, 255, 0.22)",
+              border: "1px solid #e2e8f0",
               backgroundColor: "rgba(255, 255, 255, 0.05)",
-              color: "#e2e8f0",
+              color: "#001a4d",
               fontSize: "12px",
               fontWeight: 600,
               cursor: "pointer",
@@ -217,9 +217,9 @@ export default function KpiRankingPage() {
               gap: "6px",
               padding: "8px 12px",
               borderRadius: "9px",
-              border: "1px solid rgba(148, 197, 255, 0.22)",
-              backgroundColor: "rgba(15, 23, 42, 0.8)",
-              color: "#cbd5e1",
+              border: "1px solid #e2e8f0",
+              backgroundColor: "#ffffff",
+              color: "#334155",
               fontSize: "12px",
               cursor: "pointer",
             }}
@@ -241,12 +241,12 @@ export default function KpiRankingPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ən Yüksək KPI</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#6ee7b7", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ən Yüksək KPI</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#047857", marginTop: "4px" }}>
             {topScore}%
           </div>
         </div>
@@ -255,12 +255,12 @@ export default function KpiRankingPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Orta Komanda KPI</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#38bdf8", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Orta Komanda KPI</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#0369a1", marginTop: "4px" }}>
             {avgScore}%
           </div>
         </div>
@@ -269,12 +269,12 @@ export default function KpiRankingPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Seçilmiş Baxış</div>
-          <div style={{ fontSize: "16px", fontWeight: 700, color: "#a5b4fc", marginTop: "8px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Seçilmiş Baxış</div>
+          <div style={{ fontSize: "16px", fontWeight: 700, color: "#4338ca", marginTop: "8px" }}>
             {selectedStaff?.name || "Mətin Abışov"}
           </div>
         </div>
@@ -285,14 +285,14 @@ export default function KpiRankingPage() {
           display: "flex",
           alignItems: "center",
           gap: "8px",
-          backgroundColor: "#061124",
-          border: "1px solid rgba(148, 197, 255, 0.2)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           borderRadius: "10px",
           padding: "8px 12px",
           minWidth: 0,
         }}
       >
-        <Search size={15} color="#94a3b8" />
+        <Search size={15} color="#64748b" />
         <input
           type="text"
           value={search}
@@ -303,7 +303,7 @@ export default function KpiRankingPage() {
             minWidth: 0,
             background: "transparent",
             border: "none",
-            color: "#ffffff",
+            color: "#001a4d",
             fontSize: "12.5px",
             outline: "none",
           }}
@@ -317,10 +317,10 @@ export default function KpiRankingPage() {
               padding: "24px",
               borderRadius: "12px",
               textAlign: "center",
-              color: "#94a3b8",
+              color: "#64748b",
               fontSize: "13px",
-              backgroundColor: "rgba(10, 25, 52, 0.65)",
-              border: "1px solid rgba(148, 197, 255, 0.14)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
             }}
           >
             Filtrə uyğun əməkdaş tapılmadı.
@@ -336,10 +336,10 @@ export default function KpiRankingPage() {
                 style={{
                   padding: "16px 18px",
                   borderRadius: "12px",
-                  backgroundColor: "rgba(10, 25, 52, 0.88)",
+                  backgroundColor: "#ffffff",
                   border: isHighlighted
                     ? "1px solid rgba(56, 189, 248, 0.5)"
-                    : "1px solid rgba(148, 197, 255, 0.16)",
+                    : "1px solid #e2e8f0",
                   display: "flex",
                   flexWrap: "wrap",
                   alignItems: "center",
@@ -362,7 +362,7 @@ export default function KpiRankingPage() {
                         place === 1
                           ? "1px solid rgba(16, 185, 129, 0.4)"
                           : "1px solid rgba(96, 165, 250, 0.35)",
-                      color: place === 1 ? "#6ee7b7" : "#93c5fd",
+                      color: place === 1 ? "#047857" : "#1d4ed8",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -385,12 +385,12 @@ export default function KpiRankingPage() {
                       }}
                     >
                       <span style={{ wordBreak: "break-word" }}>{row.staffName}</span>
-                      {place === 1 && <Award size={15} color="#6ee7b7" />}
+                      {place === 1 && <Award size={15} color="#047857" />}
                     </div>
                     <div
                       style={{
                         fontSize: "12px",
-                        color: "#94a3b8",
+                        color: "#64748b",
                         marginTop: "2px",
                       }}
                     >
@@ -399,7 +399,7 @@ export default function KpiRankingPage() {
                     <div
                       style={{
                         fontSize: "12px",
-                        color: "#cbd5e1",
+                        color: "#334155",
                         marginTop: "4px",
                       }}
                     >
@@ -416,7 +416,7 @@ export default function KpiRankingPage() {
                     borderRadius: "10px",
                     backgroundColor: "rgba(16, 185, 129, 0.14)",
                     border: "1px solid rgba(16, 185, 129, 0.32)",
-                    color: "#6ee7b7",
+                    color: "#047857",
                     fontSize: "15px",
                     fontWeight: 800,
                     flexShrink: 0,

@@ -38,19 +38,19 @@ function statusBadgeStyle(status: TaskStatus): React.CSSProperties {
     case "Tamamlandı":
       return {
         backgroundColor: "rgba(16, 185, 129, 0.16)",
-        color: "#6ee7b7",
+        color: "#047857",
         border: "1px solid rgba(16, 185, 129, 0.35)",
       };
     case "İcrada":
       return {
         backgroundColor: "rgba(56, 189, 248, 0.16)",
-        color: "#7dd3fc",
+        color: "#0369a1",
         border: "1px solid rgba(56, 189, 248, 0.35)",
       };
     default:
       return {
         backgroundColor: "rgba(245, 158, 11, 0.16)",
-        color: "#fcd34d",
+        color: "#b45309",
         border: "1px solid rgba(245, 158, 11, 0.35)",
       };
   }
@@ -194,8 +194,8 @@ export default function TasksPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -217,13 +217,13 @@ export default function TasksPage() {
               flexShrink: 0,
             }}
           >
-            <CheckSquare size={19} color="#38bdf8" />
+            <CheckSquare size={19} color="#0369a1" />
           </div>
           <div style={{ minWidth: 0 }}>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               Tapşırıqlarım
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               BTV-SRS v3.0 · Gündəlik tapşırıqlar, icra mərhələləri və prioritetlər
             </p>
           </div>
@@ -238,9 +238,9 @@ export default function TasksPage() {
             gap: "6px",
             padding: "7px 11px",
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.22)",
-            backgroundColor: "rgba(15, 23, 42, 0.8)",
-            color: "#cbd5e1",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#334155",
             fontSize: "12px",
             cursor: "pointer",
           }}
@@ -261,12 +261,12 @@ export default function TasksPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ümumi Tapşırıq</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#38bdf8", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ümumi Tapşırıq</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#0369a1", marginTop: "4px" }}>
             {stats.total}
           </div>
         </div>
@@ -275,12 +275,12 @@ export default function TasksPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>İcrada</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#7dd3fc", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>İcrada</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#0369a1", marginTop: "4px" }}>
             {stats.inProgress}
           </div>
         </div>
@@ -289,12 +289,12 @@ export default function TasksPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Tamamlandı</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#6ee7b7", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Tamamlandı</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#047857", marginTop: "4px" }}>
             {stats.completed}
           </div>
         </div>
@@ -303,12 +303,12 @@ export default function TasksPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Gözləmədə</div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#fcd34d", marginTop: "4px" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Gözləmədə</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#b45309", marginTop: "4px" }}>
             {stats.pending}
           </div>
         </div>
@@ -322,8 +322,8 @@ export default function TasksPage() {
           gap: "10px",
           padding: "14px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <input
@@ -334,9 +334,9 @@ export default function TasksPage() {
           required
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
             minWidth: 0,
@@ -348,9 +348,9 @@ export default function TasksPage() {
           onChange={(e) => setAssignee(e.target.value)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
             minWidth: 0,
@@ -370,9 +370,9 @@ export default function TasksPage() {
           placeholder="Şöbə"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
             minWidth: 0,
@@ -385,9 +385,9 @@ export default function TasksPage() {
           onChange={(e) => setDueDate(e.target.value)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
             minWidth: 0,
@@ -399,9 +399,9 @@ export default function TasksPage() {
           onChange={(e) => setPriority(e.target.value as TaskPriority)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
             minWidth: 0,
@@ -419,9 +419,9 @@ export default function TasksPage() {
           placeholder="Qısa qeyd"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
             minWidth: 0,
@@ -459,8 +459,8 @@ export default function TasksPage() {
           justifyContent: "space-between",
           padding: "12px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -470,13 +470,13 @@ export default function TasksPage() {
             gap: "8px",
             flex: "1 1 240px",
             minWidth: 0,
-            backgroundColor: "#061124",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: "9px",
             padding: "7px 11px",
           }}
         >
-          <Search size={15} color="#94a3b8" />
+          <Search size={15} color="#64748b" />
           <input
             type="text"
             value={search}
@@ -486,7 +486,7 @@ export default function TasksPage() {
               width: "100%",
               background: "transparent",
               border: "none",
-              color: "#ffffff",
+              color: "#001a4d",
               fontSize: "12.5px",
               outline: "none",
               minWidth: 0,
@@ -499,9 +499,9 @@ export default function TasksPage() {
           onChange={(e) => setStatusFilter(e.target.value)}
           style={{
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#061124",
-            color: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "7px 10px",
             fontSize: "12.5px",
           }}
@@ -520,10 +520,10 @@ export default function TasksPage() {
               padding: "24px",
               borderRadius: "12px",
               textAlign: "center",
-              color: "#94a3b8",
+              color: "#64748b",
               fontSize: "13px",
-              backgroundColor: "rgba(10, 25, 52, 0.65)",
-              border: "1px solid rgba(148, 197, 255, 0.14)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
             }}
           >
             Filtrə uyğun tapşırıq tapılmadı.
@@ -535,8 +535,8 @@ export default function TasksPage() {
               style={{
                 padding: "16px 18px",
                 borderRadius: "12px",
-                backgroundColor: "rgba(10, 25, 52, 0.88)",
-                border: "1px solid rgba(148, 197, 255, 0.16)",
+                backgroundColor: "#ffffff",
+                border: "1px solid #e2e8f0",
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
@@ -557,7 +557,7 @@ export default function TasksPage() {
                     style={{
                       fontSize: "11.5px",
                       fontWeight: 700,
-                      color: "#38bdf8",
+                      color: "#0369a1",
                       backgroundColor: "rgba(56, 189, 248, 0.12)",
                       padding: "2px 8px",
                       borderRadius: "6px",
@@ -576,7 +576,7 @@ export default function TasksPage() {
                   >
                     {task.status}
                   </span>
-                  <span style={{ fontSize: "12px", color: "#94a3b8" }}>
+                  <span style={{ fontSize: "12px", color: "#64748b" }}>
                     Son tarix: {task.dueDate}
                   </span>
                 </div>
@@ -585,11 +585,11 @@ export default function TasksPage() {
                   {task.title}
                 </div>
 
-                <div style={{ fontSize: "12px", color: "#94a3b8" }}>
-                  İcraçı: <strong style={{ color: "#e2e8f0" }}>{task.assignee}</strong> · {task.department}
+                <div style={{ fontSize: "12px", color: "#64748b" }}>
+                  İcraçı: <strong style={{ color: "#001a4d" }}>{task.assignee}</strong> · {task.department}
                 </div>
 
-                <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "2px" }}>
+                <div style={{ fontSize: "12px", color: "#334155", marginTop: "2px" }}>
                   {task.note}
                 </div>
               </div>
@@ -606,7 +606,7 @@ export default function TasksPage() {
                     borderRadius: "8px",
                     border: "1px solid rgba(56, 189, 248, 0.35)",
                     backgroundColor: "rgba(56, 189, 248, 0.14)",
-                    color: "#7dd3fc",
+                    color: "#0369a1",
                     fontSize: "12px",
                     cursor: "pointer",
                   }}
@@ -626,7 +626,7 @@ export default function TasksPage() {
                     borderRadius: "8px",
                     border: "1px solid rgba(16, 185, 129, 0.35)",
                     backgroundColor: "rgba(16, 185, 129, 0.14)",
-                    color: "#6ee7b7",
+                    color: "#047857",
                     fontSize: "12px",
                     cursor: "pointer",
                   }}
@@ -646,7 +646,7 @@ export default function TasksPage() {
                     borderRadius: "8px",
                     border: "1px solid rgba(239, 68, 68, 0.35)",
                     backgroundColor: "rgba(239, 68, 68, 0.14)",
-                    color: "#fca5a5",
+                    color: "#b91c1c",
                     fontSize: "12px",
                     cursor: "pointer",
                   }}

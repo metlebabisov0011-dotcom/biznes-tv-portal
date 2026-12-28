@@ -186,8 +186,8 @@ export default function MyKpiPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -208,13 +208,13 @@ export default function MyKpiPage() {
               justifyContent: "center",
             }}
           >
-            <TrendingUp size={19} color="#38bdf8" />
+            <TrendingUp size={19} color="#0369a1" />
           </div>
           <div>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               Mənim KPI
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               BTV-SRS v3.0 · {activeName} ({activeRoleLabel}) — şəxsi hədəf və
               icra nəzarəti
             </p>
@@ -229,7 +229,7 @@ export default function MyKpiPage() {
             border: "1px solid rgba(96, 165, 250, 0.35)",
             fontSize: "12px",
             fontWeight: 700,
-            color: "#93c5fd",
+            color: "#1d4ed8",
           }}
         >
           Çəki cəmi: {summary.totalWeight}%
@@ -248,18 +248,18 @@ export default function MyKpiPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.78)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>
             Çəkili Yekun Bal
           </div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 800,
-              color: "#38bdf8",
+              color: "#0369a1",
               marginTop: "4px",
             }}
           >
@@ -271,18 +271,18 @@ export default function MyKpiPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.78)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>
             Orta Faktiki İcra
           </div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 800,
-              color: "#6ee7b7",
+              color: "#047857",
               marginTop: "4px",
             }}
           >
@@ -294,18 +294,18 @@ export default function MyKpiPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.78)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>
             Hədəfə Çatan
           </div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 800,
-              color: "#fcd34d",
+              color: "#b45309",
               marginTop: "4px",
             }}
           >
@@ -323,8 +323,8 @@ export default function MyKpiPage() {
           gap: "10px",
           padding: "14px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.78)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <input
@@ -334,9 +334,9 @@ export default function MyKpiPage() {
           placeholder="KPI göstəricisi *"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -347,9 +347,9 @@ export default function MyKpiPage() {
           onChange={(e) => setCategory(e.target.value as KpiCategory)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -369,9 +369,9 @@ export default function MyKpiPage() {
           onChange={(e) => setPeriod(e.target.value as KpiPeriod)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -390,9 +390,9 @@ export default function MyKpiPage() {
           placeholder="Hədəf %"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -407,9 +407,9 @@ export default function MyKpiPage() {
           placeholder="Faktiki %"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -424,9 +424,9 @@ export default function MyKpiPage() {
           placeholder="Çəki %"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -439,9 +439,9 @@ export default function MyKpiPage() {
           placeholder="Qısa qeyd"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -479,8 +479,8 @@ export default function MyKpiPage() {
           justifyContent: "space-between",
           padding: "12px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.78)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -489,13 +489,13 @@ export default function MyKpiPage() {
             alignItems: "center",
             gap: "8px",
             flex: "1 1 240px",
-            backgroundColor: "#061124",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: "9px",
             padding: "7px 11px",
           }}
         >
-          <Search size={15} color="#94a3b8" />
+          <Search size={15} color="#64748b" />
           <input
             type="text"
             value={search}
@@ -505,7 +505,7 @@ export default function MyKpiPage() {
               width: "100%",
               background: "transparent",
               border: "none",
-              color: "#ffffff",
+              color: "#001a4d",
               fontSize: "12.5px",
               outline: "none",
             }}
@@ -517,9 +517,9 @@ export default function MyKpiPage() {
           onChange={(e) => setPeriodFilter(e.target.value)}
           style={{
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#061124",
-            color: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "7px 10px",
             fontSize: "12.5px",
           }}
@@ -543,8 +543,8 @@ export default function MyKpiPage() {
               style={{
                 padding: "16px 18px",
                 borderRadius: "12px",
-                backgroundColor: "rgba(10, 25, 52, 0.88)",
-                border: "1px solid rgba(148, 197, 255, 0.16)",
+                backgroundColor: "#ffffff",
+                border: "1px solid #e2e8f0",
                 display: "flex",
                 flexDirection: "column",
                 gap: "10px",
@@ -572,7 +572,7 @@ export default function MyKpiPage() {
                       style={{
                         fontSize: "11.5px",
                         fontWeight: 700,
-                        color: "#38bdf8",
+                        color: "#0369a1",
                         backgroundColor: "rgba(56, 189, 248, 0.12)",
                         padding: "2px 8px",
                         borderRadius: "6px",
@@ -589,7 +589,7 @@ export default function MyKpiPage() {
                         backgroundColor: isMet
                           ? "rgba(16, 185, 129, 0.16)"
                           : "rgba(245, 158, 11, 0.16)",
-                        color: isMet ? "#6ee7b7" : "#fcd34d",
+                        color: isMet ? "#047857" : "#b45309",
                         border: isMet
                           ? "1px solid rgba(16, 185, 129, 0.35)"
                           : "1px solid rgba(245, 158, 11, 0.35)",
@@ -602,7 +602,7 @@ export default function MyKpiPage() {
                   <div style={{ fontSize: "15px", fontWeight: 700 }}>
                     {item.metric}
                   </div>
-                  <div style={{ fontSize: "12px", color: "#94a3b8" }}>
+                  <div style={{ fontSize: "12px", color: "#64748b" }}>
                     {item.note} · Çəki: {item.weight}% · Hədəf: {item.target}%
                   </div>
                 </div>
@@ -614,9 +614,9 @@ export default function MyKpiPage() {
                     style={{
                       padding: "6px 10px",
                       borderRadius: "8px",
-                      border: "1px solid rgba(148, 197, 255, 0.25)",
-                      backgroundColor: "#040f23",
-                      color: "#e2e8f0",
+                      border: "1px solid #e2e8f0",
+                      backgroundColor: "#ffffff",
+                      color: "#001a4d",
                       fontSize: "12px",
                       cursor: "pointer",
                     }}
@@ -634,7 +634,7 @@ export default function MyKpiPage() {
                       borderRadius: "8px",
                       border: "1px solid rgba(16, 185, 129, 0.35)",
                       backgroundColor: "rgba(16, 185, 129, 0.14)",
-                      color: "#6ee7b7",
+                      color: "#047857",
                       fontSize: "12px",
                       cursor: "pointer",
                     }}
@@ -653,7 +653,7 @@ export default function MyKpiPage() {
                       borderRadius: "8px",
                       border: "1px solid rgba(239, 68, 68, 0.35)",
                       backgroundColor: "rgba(239, 68, 68, 0.14)",
-                      color: "#fca5a5",
+                      color: "#b91c1c",
                       fontSize: "12px",
                       cursor: "pointer",
                     }}
@@ -666,15 +666,15 @@ export default function MyKpiPage() {
 
               {/* İcra zolağı */}
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <Target size={14} color="#38bdf8" />
+                <Target size={14} color="#0369a1" />
                 <div
                   style={{
                     flex: 1,
                     height: "7px",
                     borderRadius: "999px",
-                    backgroundColor: "#040e20",
+                    backgroundColor: "#ffffff",
                     overflow: "hidden",
-                    border: "1px solid rgba(148, 197, 255, 0.14)",
+                    border: "1px solid #e2e8f0",
                   }}
                 >
                   <div
@@ -689,7 +689,7 @@ export default function MyKpiPage() {
                   style={{
                     fontSize: "12.5px",
                     fontWeight: 700,
-                    color: isMet ? "#6ee7b7" : "#f8fafc",
+                    color: isMet ? "#047857" : "#001a4d",
                     minWidth: "42px",
                     textAlign: "right",
                   }}

@@ -125,8 +125,8 @@ export default function NotesPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           alignItems: "center",
           gap: "12px",
@@ -144,13 +144,13 @@ export default function NotesPage() {
             justifyContent: "center",
           }}
         >
-          <StickyNote size={19} color="#38bdf8" />
+          <StickyNote size={19} color="#0369a1" />
         </div>
         <div>
           <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
             Qeydlər
           </h1>
-          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
             BTV-SRS v3.0 · İş qeydləri, xatırlatmalar və bərkidilmiş vacib məlumatlar
           </p>
         </div>
@@ -168,16 +168,16 @@ export default function NotesPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ümumi Qeyd</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ümumi Qeyd</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#38bdf8",
+              color: "#0369a1",
               marginTop: "4px",
             }}
           >
@@ -189,16 +189,16 @@ export default function NotesPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Bərkidilmiş</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Bərkidilmiş</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#6ee7b7",
+              color: "#047857",
               marginTop: "4px",
             }}
           >
@@ -210,16 +210,16 @@ export default function NotesPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Xatırlatmalar</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Xatırlatmalar</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#fcd34d",
+              color: "#b45309",
               marginTop: "4px",
             }}
           >
@@ -237,8 +237,8 @@ export default function NotesPage() {
           gap: "10px",
           padding: "14px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -255,9 +255,9 @@ export default function NotesPage() {
             placeholder="Qeydin başlığı *"
             style={{
               borderRadius: "8px",
-              border: "1px solid rgba(148, 197, 255, 0.2)",
-              backgroundColor: "#040e20",
-              color: "#ffffff",
+              border: "1px solid #e2e8f0",
+              backgroundColor: "#ffffff",
+              color: "#001a4d",
               padding: "8px 10px",
               fontSize: "12.5px",
             }}
@@ -268,9 +268,9 @@ export default function NotesPage() {
             onChange={(e) => setTag(e.target.value as NoteTag)}
             style={{
               borderRadius: "8px",
-              border: "1px solid rgba(148, 197, 255, 0.2)",
-              backgroundColor: "#040e20",
-              color: "#ffffff",
+              border: "1px solid #e2e8f0",
+              backgroundColor: "#ffffff",
+              color: "#001a4d",
               padding: "8px 10px",
               fontSize: "12.5px",
             }}
@@ -286,9 +286,9 @@ export default function NotesPage() {
             onChange={(e) => setOwnerName(e.target.value)}
             style={{
               borderRadius: "8px",
-              border: "1px solid rgba(148, 197, 255, 0.2)",
-              backgroundColor: "#040e20",
-              color: "#ffffff",
+              border: "1px solid #e2e8f0",
+              backgroundColor: "#ffffff",
+              color: "#001a4d",
               padding: "8px 10px",
               fontSize: "12.5px",
             }}
@@ -310,9 +310,9 @@ export default function NotesPage() {
             style={{
               flex: "1 1 260px",
               borderRadius: "8px",
-              border: "1px solid rgba(148, 197, 255, 0.2)",
-              backgroundColor: "#040e20",
-              color: "#ffffff",
+              border: "1px solid #e2e8f0",
+              backgroundColor: "#ffffff",
+              color: "#001a4d",
               padding: "8px 10px",
               fontSize: "12.5px",
             }}
@@ -351,8 +351,8 @@ export default function NotesPage() {
           justifyContent: "space-between",
           padding: "12px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -361,13 +361,13 @@ export default function NotesPage() {
             alignItems: "center",
             gap: "8px",
             flex: "1 1 240px",
-            backgroundColor: "#061124",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: "9px",
             padding: "7px 11px",
           }}
         >
-          <Search size={15} color="#94a3b8" />
+          <Search size={15} color="#64748b" />
           <input
             type="text"
             value={search}
@@ -377,7 +377,7 @@ export default function NotesPage() {
               width: "100%",
               background: "transparent",
               border: "none",
-              color: "#ffffff",
+              color: "#001a4d",
               fontSize: "12.5px",
               outline: "none",
             }}
@@ -389,9 +389,9 @@ export default function NotesPage() {
           onChange={(e) => setTagFilter(e.target.value)}
           style={{
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#061124",
-            color: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "7px 10px",
             fontSize: "12.5px",
           }}
@@ -412,10 +412,10 @@ export default function NotesPage() {
             style={{
               padding: "16px 18px",
               borderRadius: "12px",
-              backgroundColor: "rgba(10, 25, 52, 0.88)",
+              backgroundColor: "#ffffff",
               border: note.pinned
                 ? "1px solid rgba(56, 189, 248, 0.45)"
-                : "1px solid rgba(148, 197, 255, 0.16)",
+                : "1px solid #e2e8f0",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -436,7 +436,7 @@ export default function NotesPage() {
                   style={{
                     fontSize: "11.5px",
                     fontWeight: 700,
-                    color: "#38bdf8",
+                    color: "#0369a1",
                     backgroundColor: "rgba(56, 189, 248, 0.12)",
                     padding: "2px 8px",
                     borderRadius: "6px",
@@ -449,7 +449,7 @@ export default function NotesPage() {
                     style={{
                       fontSize: "11px",
                       fontWeight: 600,
-                      color: "#6ee7b7",
+                      color: "#047857",
                       backgroundColor: "rgba(16, 185, 129, 0.14)",
                       border: "1px solid rgba(16, 185, 129, 0.35)",
                       padding: "2px 8px",
@@ -459,7 +459,7 @@ export default function NotesPage() {
                     Bərkidilib
                   </span>
                 )}
-                <span style={{ fontSize: "12px", color: "#94a3b8" }}>
+                <span style={{ fontSize: "12px", color: "#64748b" }}>
                   {note.updatedAt}
                 </span>
               </div>
@@ -468,11 +468,11 @@ export default function NotesPage() {
                 {note.title}
               </div>
 
-              <div style={{ fontSize: "12.5px", color: "#cbd5e1", marginTop: "2px" }}>
+              <div style={{ fontSize: "12.5px", color: "#334155", marginTop: "2px" }}>
                 {note.content}
               </div>
 
-              <div style={{ fontSize: "11.5px", color: "#94a3b8", marginTop: "2px" }}>
+              <div style={{ fontSize: "11.5px", color: "#64748b", marginTop: "2px" }}>
                 Müəllif: {note.ownerName}
               </div>
             </div>
@@ -489,7 +489,7 @@ export default function NotesPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(56, 189, 248, 0.35)",
                   backgroundColor: "rgba(56, 189, 248, 0.14)",
-                  color: "#7dd3fc",
+                  color: "#0369a1",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}
@@ -509,7 +509,7 @@ export default function NotesPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(239, 68, 68, 0.35)",
                   backgroundColor: "rgba(239, 68, 68, 0.14)",
-                  color: "#fca5a5",
+                  color: "#b91c1c",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}

@@ -161,8 +161,8 @@ export default function SettingsRbacPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -183,13 +183,13 @@ export default function SettingsRbacPage() {
               justifyContent: "center",
             }}
           >
-            <Settings size={19} color="#38bdf8" />
+            <Settings size={19} color="#0369a1" />
           </div>
           <div>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               Parametrlər və RBAC
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               BTV-SRS v3.0 · Sistem sazlamaları, aktiv əməkdaş seçimi və rol
               səlahiyyətləri
             </p>
@@ -205,9 +205,9 @@ export default function SettingsRbacPage() {
             gap: "6px",
             padding: "8px 12px",
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.25)",
-            backgroundColor: "rgba(6, 17, 36, 0.9)",
-            color: "#e2e8f0",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             fontSize: "12px",
             fontWeight: 600,
             cursor: "pointer",
@@ -225,7 +225,7 @@ export default function SettingsRbacPage() {
             borderRadius: "10px",
             backgroundColor: "rgba(16, 185, 129, 0.16)",
             border: "1px solid rgba(16, 185, 129, 0.4)",
-            color: "#6ee7b7",
+            color: "#047857",
             fontSize: "12.5px",
             fontWeight: 600,
             display: "flex",
@@ -243,15 +243,15 @@ export default function SettingsRbacPage() {
         style={{
           padding: "16px 18px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexDirection: "column",
           gap: "12px",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <Users size={16} color="#38bdf8" />
+          <Users size={16} color="#0369a1" />
           <strong style={{ fontSize: "14px" }}>Aktiv Sessiya İstifadəçisi</strong>
         </div>
 
@@ -275,11 +275,11 @@ export default function SettingsRbacPage() {
                   borderRadius: "10px",
                   backgroundColor: isSelected
                     ? "rgba(37, 99, 235, 0.25)"
-                    : "#040e20",
+                    : "#ffffff",
                   border: isSelected
                     ? "1px solid rgba(96, 165, 250, 0.7)"
-                    : "1px solid rgba(148, 197, 255, 0.18)",
-                  color: "#f8fafc",
+                    : "1px solid #e2e8f0",
+                  color: "#001a4d",
                   cursor: "pointer",
                 }}
               >
@@ -289,7 +289,7 @@ export default function SettingsRbacPage() {
                 <div
                   style={{
                     fontSize: "11.5px",
-                    color: "#93c5fd",
+                    color: "#1d4ed8",
                     marginTop: "2px",
                   }}
                 >
@@ -300,9 +300,9 @@ export default function SettingsRbacPage() {
           })}
         </div>
 
-        <div style={{ fontSize: "12px", color: "#cbd5e1" }}>
+        <div style={{ fontSize: "12px", color: "#334155" }}>
           Cari rol:{" "}
-          <strong style={{ color: "#38bdf8" }}>
+          <strong style={{ color: "#0369a1" }}>
             {activeRoleInfo.roleTitle}
           </strong>{" "}
           — {activeRoleInfo.description}
@@ -315,8 +315,8 @@ export default function SettingsRbacPage() {
         style={{
           padding: "16px 18px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexDirection: "column",
           gap: "12px",
@@ -335,7 +335,7 @@ export default function SettingsRbacPage() {
               flexDirection: "column",
               gap: "5px",
               fontSize: "12px",
-              color: "#94a3b8",
+              color: "#64748b",
             }}
           >
             Portal Adı
@@ -345,9 +345,9 @@ export default function SettingsRbacPage() {
               onChange={(e) => setPortalTitle(e.target.value)}
               style={{
                 borderRadius: "8px",
-                border: "1px solid rgba(148, 197, 255, 0.2)",
-                backgroundColor: "#040e20",
-                color: "#ffffff",
+                border: "1px solid #e2e8f0",
+                backgroundColor: "#ffffff",
+                color: "#001a4d",
                 padding: "8px 10px",
                 fontSize: "12.5px",
               }}
@@ -360,7 +360,7 @@ export default function SettingsRbacPage() {
               flexDirection: "column",
               gap: "5px",
               fontSize: "12px",
-              color: "#94a3b8",
+              color: "#64748b",
             }}
           >
             Saat Qurşağı
@@ -370,9 +370,9 @@ export default function SettingsRbacPage() {
               onChange={(e) => setDefaultTimezone(e.target.value)}
               style={{
                 borderRadius: "8px",
-                border: "1px solid rgba(148, 197, 255, 0.2)",
-                backgroundColor: "#040e20",
-                color: "#ffffff",
+                border: "1px solid #e2e8f0",
+                backgroundColor: "#ffffff",
+                color: "#001a4d",
                 padding: "8px 10px",
                 fontSize: "12.5px",
               }}
@@ -449,15 +449,15 @@ export default function SettingsRbacPage() {
         style={{
           padding: "16px 18px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexDirection: "column",
           gap: "12px",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <Shield size={16} color="#38bdf8" />
+          <Shield size={16} color="#0369a1" />
           <strong style={{ fontSize: "14px" }}>RBAC Səlahiyyət Cədvəli</strong>
         </div>
 
@@ -472,8 +472,8 @@ export default function SettingsRbacPage() {
             <thead>
               <tr
                 style={{
-                  borderBottom: "1px solid rgba(148, 197, 255, 0.16)",
-                  color: "#94a3b8",
+                  borderBottom: "1px solid #e2e8f0",
+                  color: "#64748b",
                 }}
               >
                 <th style={{ textAlign: "left", padding: "8px 10px" }}>Rol</th>
@@ -496,7 +496,7 @@ export default function SettingsRbacPage() {
                 <tr
                   key={row.roleKey}
                   style={{
-                    borderBottom: "1px solid rgba(148, 197, 255, 0.08)",
+                    borderBottom: "1px solid #e2e8f0",
                     backgroundColor:
                       row.roleKey === activeRoleKey
                         ? "rgba(56, 189, 248, 0.08)"

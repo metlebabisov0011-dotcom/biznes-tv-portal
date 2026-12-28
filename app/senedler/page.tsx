@@ -80,19 +80,19 @@ export default function DocumentsPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           alignItems: "center",
           gap: "12px",
         }}
       >
-        <FileText size={20} color="#38bdf8" />
+        <FileText size={20} color="#0369a1" />
         <div>
           <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
             Sənədlər və Reqlamentlər
           </h1>
-          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
             Daxili sənədlər, təlimatlar və status nəzarəti
           </p>
         </div>
@@ -106,8 +106,8 @@ export default function DocumentsPage() {
           gap: "10px",
           padding: "14px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <input
@@ -118,9 +118,9 @@ export default function DocumentsPage() {
           style={{
             flex: "1 1 240px",
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -133,9 +133,9 @@ export default function DocumentsPage() {
           style={{
             width: "180px",
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -166,13 +166,13 @@ export default function DocumentsPage() {
           display: "flex",
           alignItems: "center",
           gap: "8px",
-          backgroundColor: "#061124",
-          border: "1px solid rgba(148, 197, 255, 0.2)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           borderRadius: "10px",
           padding: "8px 12px",
         }}
       >
-        <Search size={15} color="#94a3b8" />
+        <Search size={15} color="#64748b" />
         <input
           type="text"
           value={search}
@@ -182,7 +182,7 @@ export default function DocumentsPage() {
             width: "100%",
             background: "transparent",
             border: "none",
-            color: "#ffffff",
+            color: "#001a4d",
             fontSize: "12.5px",
             outline: "none",
           }}
@@ -196,8 +196,8 @@ export default function DocumentsPage() {
             style={{
               padding: "15px 18px",
               borderRadius: "12px",
-              backgroundColor: "rgba(10, 25, 52, 0.88)",
-              border: "1px solid rgba(148, 197, 255, 0.16)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -208,9 +208,9 @@ export default function DocumentsPage() {
             <div>
               <div style={{ fontSize: "15px", fontWeight: 700 }}>
                 {doc.title}{" "}
-                <span style={{ fontSize: "12px", color: "#38bdf8" }}>({doc.id})</span>
+                <span style={{ fontSize: "12px", color: "#0369a1" }}>({doc.id})</span>
               </div>
-              <div style={{ fontSize: "12px", color: "#94a3b8", marginTop: "3px" }}>
+              <div style={{ fontSize: "12px", color: "#64748b", marginTop: "3px" }}>
                 {doc.docType} · Məsul: {doc.owner} · Yenilənmə: {doc.updatedAt}
               </div>
             </div>
@@ -220,9 +220,9 @@ export default function DocumentsPage() {
               onChange={(e) => handleStatusChange(doc.id, e.target.value as DocStatus)}
               style={{
                 borderRadius: "8px",
-                border: "1px solid rgba(148, 197, 255, 0.22)",
-                backgroundColor: "#040e20",
-                color: "#ffffff",
+                border: "1px solid #e2e8f0",
+                backgroundColor: "#ffffff",
+                color: "#001a4d",
                 padding: "7px 10px",
                 fontSize: "12px",
               }}

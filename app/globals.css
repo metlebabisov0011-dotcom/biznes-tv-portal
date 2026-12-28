@@ -175,3 +175,13 @@ html[data-theme="light"] main button[style*="#0a1934"] {
   color: #0f172a !important;
   border-color: #cbd5e1 !important;
 }
+/* Sol menyu: köhnə portalın rəngləri */
+aside {
+  --bg-sidebar-grad: #001a4d;
+  --bg-surface: #001a4d;
+}
+aside a[aria-current="page"],
+aside a:hover[style*="rgb(0, 212, 255)"] {
+  background-color: #00d4ff !important;
+  color: #001a4d !important;
+}

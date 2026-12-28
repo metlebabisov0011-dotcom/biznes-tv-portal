@@ -153,8 +153,8 @@ export default function AnalyticsPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -175,13 +175,13 @@ export default function AnalyticsPage() {
               justifyContent: "center",
             }}
           >
-            <BarChart3 size={19} color="#38bdf8" />
+            <BarChart3 size={19} color="#0369a1" />
           </div>
           <div>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               Analitika və CSV İxrac
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               BTV-SRS v3.0 · Şöbə göstəriciləri, icra səviyyəsi və CSV hesabat ixracı
             </p>
           </div>
@@ -221,16 +221,16 @@ export default function AnalyticsPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Orta İcra</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Orta İcra</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#6ee7b7",
+              color: "#047857",
               marginTop: "4px",
             }}
           >
@@ -242,16 +242,16 @@ export default function AnalyticsPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Aktiv Qeydlər</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Aktiv Qeydlər</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#38bdf8",
+              color: "#0369a1",
               marginTop: "4px",
             }}
           >
@@ -263,18 +263,18 @@ export default function AnalyticsPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>
             Analiz Edilən Modul
           </div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#a5b4fc",
+              color: "#4338ca",
               marginTop: "4px",
             }}
           >
@@ -293,8 +293,8 @@ export default function AnalyticsPage() {
           justifyContent: "space-between",
           padding: "12px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -303,13 +303,13 @@ export default function AnalyticsPage() {
             alignItems: "center",
             gap: "8px",
             flex: "1 1 240px",
-            backgroundColor: "#061124",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: "9px",
             padding: "7px 11px",
           }}
         >
-          <Search size={15} color="#94a3b8" />
+          <Search size={15} color="#64748b" />
           <input
             type="text"
             value={search}
@@ -319,7 +319,7 @@ export default function AnalyticsPage() {
               width: "100%",
               background: "transparent",
               border: "none",
-              color: "#ffffff",
+              color: "#001a4d",
               fontSize: "12.5px",
               outline: "none",
             }}
@@ -331,9 +331,9 @@ export default function AnalyticsPage() {
           onChange={(e) => setDepartmentFilter(e.target.value)}
           style={{
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#061124",
-            color: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "7px 10px",
             fontSize: "12.5px",
           }}
@@ -355,8 +355,8 @@ export default function AnalyticsPage() {
             style={{
               padding: "16px 18px",
               borderRadius: "12px",
-              backgroundColor: "rgba(10, 25, 52, 0.88)",
-              border: "1px solid rgba(148, 197, 255, 0.16)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -366,17 +366,17 @@ export default function AnalyticsPage() {
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <TrendingUp size={15} color="#38bdf8" />
+                <TrendingUp size={15} color="#0369a1" />
                 <span style={{ fontSize: "15px", fontWeight: 700 }}>
                   {row.moduleName}
                 </span>
               </div>
 
-              <div style={{ fontSize: "12px", color: "#94a3b8" }}>
-                Şöbə: <strong style={{ color: "#e2e8f0" }}>{row.department}</strong> · Məsul: {row.ownerName} · Aktiv qeyd: {row.activeItems}
+              <div style={{ fontSize: "12px", color: "#64748b" }}>
+                Şöbə: <strong style={{ color: "#001a4d" }}>{row.department}</strong> · Məsul: {row.ownerName} · Aktiv qeyd: {row.activeItems}
               </div>
 
-              <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "2px" }}>
+              <div style={{ fontSize: "12px", color: "#334155", marginTop: "2px" }}>
                 {row.statusNote} · Baxış: {selectedStaff?.name || "Mətin Abışov"}
               </div>
             </div>
@@ -387,7 +387,7 @@ export default function AnalyticsPage() {
                 borderRadius: "10px",
                 backgroundColor: "rgba(16, 185, 129, 0.14)",
                 border: "1px solid rgba(16, 185, 129, 0.32)",
-                color: "#6ee7b7",
+                color: "#047857",
                 fontSize: "15px",
                 fontWeight: 800,
               }}

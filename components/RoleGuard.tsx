@@ -100,8 +100,8 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "var(--bg-page, #030b1a)",
-          color: "var(--text-secondary, #94a3b8)",
+          background: "var(--bg-page, #ffffff)",
+          color: "var(--text-secondary, #64748b)",
           fontSize: 13,
         }}
       >
@@ -127,7 +127,7 @@ export function RoleGuard({ children, role }: RoleGuardProps) {
 
   if (role === "bas_admin" && effectiveRole !== "bas_admin" && effectiveRole !== "bas_direktor") {
     return (
-      <div style={{ padding: 24, color: "var(--text-secondary, #94a3b8)" }}>
+      <div style={{ padding: 24, color: "var(--text-secondary, #64748b)" }}>
         Bu bölm?y? giris icaz?niz yoxdur.
       </div>
     );

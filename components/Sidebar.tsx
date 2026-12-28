@@ -242,8 +242,9 @@ export default function Sidebar({
         minWidth: 248,
         height: "100vh",
         overflowY: "auto",
-        background: "var(--bg-surface, #040f23)",
-        borderRight: "1px solid var(--border-subtle, rgba(56, 189, 248, 0.16))",
+        background: "#001a4d",
+        color: "#e2e8f0",
+        borderRight: "1px solid rgba(255, 255, 255, 0.08)",
         padding: 12,
         display: "flex",
         flexDirection: "column",
@@ -257,15 +258,15 @@ export default function Sidebar({
           justifyContent: "space-between",
           padding: "10px 12px",
           borderRadius: 10,
-          background: "var(--bg-elevated, #0a1934)",
-          border: "1px solid var(--border-subtle, rgba(56, 189, 248, 0.16))",
+          background: "rgba(255, 255, 255, 0.06)",
+          border: "1px solid rgba(255, 255, 255, 0.1)",
         }}
       >
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.4 }}>
             BİZNES TV
           </div>
-          <div style={{ fontSize: 11, color: "var(--text-secondary, #94a3b8)" }}>
+          <div style={{ fontSize: 11, color: "#94a3b8" }}>
             {userName} · {role}
           </div>
         </div>
@@ -304,7 +305,7 @@ export default function Sidebar({
                   fontSize: 10,
                   fontWeight: 700,
                   letterSpacing: 0.6,
-                  color: "var(--text-secondary, #94a3b8)",
+                  color: "#94a3b8",
                   cursor: "pointer",
                 }}
               >
@@ -330,9 +331,9 @@ export default function Sidebar({
                           borderRadius: 8,
                           fontSize: 13,
                           textDecoration: "none",
-                          color: active ? "#ffffff" : "var(--text-primary, #e2e8f0)",
+                          color: active ? "#001a4d" : "#e2e8f0",
                           background: active
-                            ? "var(--accent, #2563eb)"
+                            ? "#00d4ff"
                             : "transparent",
                           fontWeight: active ? 600 : 400,
                         }}

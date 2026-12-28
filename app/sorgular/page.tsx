@@ -216,7 +216,7 @@ export default function SorgularPage() {
                       alignItems: "center",
                       gap: 6,
                       fontSize: 12,
-                      color: "var(--warn-text, #fcd34d)",
+                      color: "var(--warn-text, #b45309)",
                     }}
                   >
                     <Shield size={13} /> Gizli Baş Admin qeydi: {it.realAuthorName} (

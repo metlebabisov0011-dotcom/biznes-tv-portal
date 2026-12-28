@@ -92,8 +92,8 @@ export default function OrganizationChartPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -114,13 +114,13 @@ export default function OrganizationChartPage() {
               justifyContent: "center",
             }}
           >
-            <Network size={19} color="#38bdf8" />
+            <Network size={19} color="#0369a1" />
           </div>
           <div>
             <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
               Orqanoqramma və Struktur
             </h1>
-            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
               BTV-SRS v3.0 · BİZNES TV şöbələri, rollar və əsas məsuliyyət sahələri
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function OrganizationChartPage() {
             borderRadius: "999px",
             backgroundColor: "rgba(56, 189, 248, 0.12)",
             border: "1px solid rgba(56, 189, 248, 0.3)",
-            color: "#7dd3fc",
+            color: "#0369a1",
             fontSize: "12px",
             fontWeight: 600,
           }}
@@ -157,16 +157,16 @@ export default function OrganizationChartPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ümumi Üzv</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ümumi Üzv</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#38bdf8",
+              color: "#0369a1",
               marginTop: "4px",
             }}
           >
@@ -178,16 +178,16 @@ export default function OrganizationChartPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Əsas Qruplar</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Əsas Qruplar</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#a5b4fc",
+              color: "#4338ca",
               marginTop: "4px",
             }}
           >
@@ -199,16 +199,16 @@ export default function OrganizationChartPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>İdarəetmə Modeli</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>İdarəetmə Modeli</div>
           <div
             style={{
               fontSize: "16px",
               fontWeight: 700,
-              color: "#6ee7b7",
+              color: "#047857",
               marginTop: "8px",
             }}
           >
@@ -227,8 +227,8 @@ export default function OrganizationChartPage() {
           justifyContent: "space-between",
           padding: "12px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -237,13 +237,13 @@ export default function OrganizationChartPage() {
             alignItems: "center",
             gap: "8px",
             flex: "1 1 240px",
-            backgroundColor: "#061124",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: "9px",
             padding: "7px 11px",
           }}
         >
-          <Search size={15} color="#94a3b8" />
+          <Search size={15} color="#64748b" />
           <input
             type="text"
             value={search}
@@ -253,7 +253,7 @@ export default function OrganizationChartPage() {
               width: "100%",
               background: "transparent",
               border: "none",
-              color: "#ffffff",
+              color: "#001a4d",
               fontSize: "12.5px",
               outline: "none",
             }}
@@ -265,9 +265,9 @@ export default function OrganizationChartPage() {
           onChange={(e) => setGroupFilter(e.target.value)}
           style={{
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#061124",
-            color: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "7px 10px",
             fontSize: "12.5px",
           }}
@@ -298,10 +298,10 @@ export default function OrganizationChartPage() {
               style={{
                 padding: "16px 18px",
                 borderRadius: "14px",
-                backgroundColor: "rgba(10, 25, 52, 0.88)",
+                backgroundColor: "#ffffff",
                 border: isCurrent
                   ? "1px solid rgba(56, 189, 248, 0.5)"
-                  : "1px solid rgba(148, 197, 255, 0.16)",
+                  : "1px solid #e2e8f0",
                 display: "flex",
                 flexDirection: "column",
                 gap: "8px",
@@ -322,7 +322,7 @@ export default function OrganizationChartPage() {
                     gap: "5px",
                     fontSize: "11px",
                     fontWeight: 700,
-                    color: "#38bdf8",
+                    color: "#0369a1",
                     backgroundColor: "rgba(56, 189, 248, 0.12)",
                     padding: "3px 8px",
                     borderRadius: "999px",
@@ -331,7 +331,7 @@ export default function OrganizationChartPage() {
                   <Layers size={12} />
                   <span>{member.parentGroup}</span>
                 </span>
-                <span style={{ fontSize: "11px", color: "#94a3b8" }}>
+                <span style={{ fontSize: "11px", color: "#64748b" }}>
                   {member.id}
                 </span>
               </div>
@@ -349,18 +349,18 @@ export default function OrganizationChartPage() {
                 <span>{member.name}</span>
               </div>
 
-              <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#93c5fd" }}>
+              <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#1d4ed8" }}>
                 {member.title}
               </div>
 
-              <div style={{ fontSize: "12px", color: "#94a3b8" }}>
+              <div style={{ fontSize: "12px", color: "#64748b" }}>
                 Şöbə: {member.department}
               </div>
 
               <div
                 style={{
                   fontSize: "12px",
-                  color: "#cbd5e1",
+                  color: "#334155",
                   lineHeight: 1.5,
                   marginTop: "2px",
                 }}

@@ -35,19 +35,19 @@ function inventoryBadgeStyle(status: InventoryStatus): React.CSSProperties {
     case "Aktiv / İşlək":
       return {
         backgroundColor: "rgba(16, 185, 129, 0.16)",
-        color: "#6ee7b7",
+        color: "#047857",
         border: "1px solid rgba(16, 185, 129, 0.35)",
       };
     case "Texniki baxışda":
       return {
         backgroundColor: "rgba(245, 158, 11, 0.16)",
-        color: "#fcd34d",
+        color: "#b45309",
         border: "1px solid rgba(245, 158, 11, 0.35)",
       };
     default:
       return {
         backgroundColor: "rgba(56, 189, 248, 0.16)",
-        color: "#7dd3fc",
+        color: "#0369a1",
         border: "1px solid rgba(56, 189, 248, 0.35)",
       };
   }
@@ -167,8 +167,8 @@ export default function InventoryPage() {
         style={{
           padding: "16px 20px",
           borderRadius: "14px",
-          backgroundColor: "rgba(10, 25, 52, 0.85)",
-          border: "1px solid rgba(148, 197, 255, 0.16)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
           display: "flex",
           alignItems: "center",
           gap: "12px",
@@ -186,13 +186,13 @@ export default function InventoryPage() {
             justifyContent: "center",
           }}
         >
-          <Package size={19} color="#38bdf8" />
+          <Package size={19} color="#0369a1" />
         </div>
         <div>
           <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
             İnventar və Avadanlıqlar
           </h1>
-          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
+          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#64748b" }}>
             BTV-SRS v3.0 · Texnika uçotu, məsul şəxslər və avadanlıqların vəziyyəti
           </p>
         </div>
@@ -210,16 +210,16 @@ export default function InventoryPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ümumi Say</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ümumi Say</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#38bdf8",
+              color: "#0369a1",
               marginTop: "4px",
             }}
           >
@@ -231,16 +231,16 @@ export default function InventoryPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Aktiv / İşlək</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Aktiv / İşlək</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#6ee7b7",
+              color: "#047857",
               marginTop: "4px",
             }}
           >
@@ -252,16 +252,16 @@ export default function InventoryPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Texniki Baxışda</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Texniki Baxışda</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#fcd34d",
+              color: "#b45309",
               marginTop: "4px",
             }}
           >
@@ -273,16 +273,16 @@ export default function InventoryPage() {
           style={{
             padding: "14px 16px",
             borderRadius: "12px",
-            backgroundColor: "rgba(10, 25, 52, 0.75)",
-            border: "1px solid rgba(148, 197, 255, 0.14)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
           }}
         >
-          <div style={{ fontSize: "11.5px", color: "#94a3b8" }}>Ehtiyatda</div>
+          <div style={{ fontSize: "11.5px", color: "#64748b" }}>Ehtiyatda</div>
           <div
             style={{
               fontSize: "22px",
               fontWeight: 700,
-              color: "#7dd3fc",
+              color: "#0369a1",
               marginTop: "4px",
             }}
           >
@@ -300,8 +300,8 @@ export default function InventoryPage() {
           gap: "10px",
           padding: "14px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <input
@@ -311,9 +311,9 @@ export default function InventoryPage() {
           placeholder="Avadanlıq / Texnika adı *"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -326,9 +326,9 @@ export default function InventoryPage() {
           placeholder="İnventar kodu (məs. BTV-05)"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -339,9 +339,9 @@ export default function InventoryPage() {
           onChange={(e) => setCategory(e.target.value as InventoryCategory)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -357,9 +357,9 @@ export default function InventoryPage() {
           onChange={(e) => setAssigneeName(e.target.value)}
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -378,9 +378,9 @@ export default function InventoryPage() {
           placeholder="Yerləşdiyi məkan"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -393,9 +393,9 @@ export default function InventoryPage() {
           placeholder="Qeyd"
           style={{
             borderRadius: "8px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#040e20",
-            color: "#ffffff",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "8px 10px",
             fontSize: "12.5px",
           }}
@@ -433,8 +433,8 @@ export default function InventoryPage() {
           justifyContent: "space-between",
           padding: "12px 16px",
           borderRadius: "12px",
-          backgroundColor: "rgba(10, 25, 52, 0.75)",
-          border: "1px solid rgba(148, 197, 255, 0.14)",
+          backgroundColor: "#ffffff",
+          border: "1px solid #e2e8f0",
         }}
       >
         <div
@@ -443,13 +443,13 @@ export default function InventoryPage() {
             alignItems: "center",
             gap: "8px",
             flex: "1 1 240px",
-            backgroundColor: "#061124",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
+            backgroundColor: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: "9px",
             padding: "7px 11px",
           }}
         >
-          <Search size={15} color="#94a3b8" />
+          <Search size={15} color="#64748b" />
           <input
             type="text"
             value={search}
@@ -459,7 +459,7 @@ export default function InventoryPage() {
               width: "100%",
               background: "transparent",
               border: "none",
-              color: "#ffffff",
+              color: "#001a4d",
               fontSize: "12.5px",
               outline: "none",
             }}
@@ -471,9 +471,9 @@ export default function InventoryPage() {
           onChange={(e) => setStatusFilter(e.target.value)}
           style={{
             borderRadius: "9px",
-            border: "1px solid rgba(148, 197, 255, 0.2)",
-            backgroundColor: "#061124",
-            color: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
             padding: "7px 10px",
             fontSize: "12.5px",
           }}
@@ -493,8 +493,8 @@ export default function InventoryPage() {
             style={{
               padding: "16px 18px",
               borderRadius: "12px",
-              backgroundColor: "rgba(10, 25, 52, 0.88)",
-              border: "1px solid rgba(148, 197, 255, 0.16)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
@@ -515,7 +515,7 @@ export default function InventoryPage() {
                   style={{
                     fontSize: "11.5px",
                     fontWeight: 700,
-                    color: "#38bdf8",
+                    color: "#0369a1",
                     backgroundColor: "rgba(56, 189, 248, 0.12)",
                     padding: "2px 8px",
                     borderRadius: "6px",
@@ -540,11 +540,11 @@ export default function InventoryPage() {
                 {item.name}
               </div>
 
-              <div style={{ fontSize: "12px", color: "#94a3b8" }}>
-                Məsul: <strong style={{ color: "#e2e8f0" }}>{item.assigneeName}</strong> · Məkan: {item.location}
+              <div style={{ fontSize: "12px", color: "#64748b" }}>
+                Məsul: <strong style={{ color: "#001a4d" }}>{item.assigneeName}</strong> · Məkan: {item.location}
               </div>
 
-              <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "2px" }}>
+              <div style={{ fontSize: "12px", color: "#334155", marginTop: "2px" }}>
                 {item.note}
               </div>
             </div>
@@ -561,7 +561,7 @@ export default function InventoryPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(16, 185, 129, 0.35)",
                   backgroundColor: "rgba(16, 185, 129, 0.14)",
-                  color: "#6ee7b7",
+                  color: "#047857",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}
@@ -581,7 +581,7 @@ export default function InventoryPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(245, 158, 11, 0.35)",
                   backgroundColor: "rgba(245, 158, 11, 0.14)",
-                  color: "#fcd34d",
+                  color: "#b45309",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}
@@ -601,7 +601,7 @@ export default function InventoryPage() {
                   borderRadius: "8px",
                   border: "1px solid rgba(239, 68, 68, 0.35)",
                   backgroundColor: "rgba(239, 68, 68, 0.14)",
-                  color: "#fca5a5",
+                  color: "#b91c1c",
                   fontSize: "12px",
                   cursor: "pointer",
                 }}

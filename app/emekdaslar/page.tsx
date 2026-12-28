@@ -452,7 +452,7 @@ export default function EmekdaslarPage() {
                   style={{
                     padding: 24,
                     fontSize: 13,
-                    color: "var(--text-secondary, #94a3b8)",
+                    color: "var(--text-secondary, #64748b)",
                   }}
                 >
                   Hələ audit qeydi yoxdur.
@@ -466,7 +466,7 @@ export default function EmekdaslarPage() {
                         <span
                           style={{
                             marginLeft: 8,
-                            color: "var(--warn-text, #fcd34d)",
+                            color: "var(--warn-text, #b45309)",
                             fontSize: 12,
                           }}
                         >
@@ -476,7 +476,7 @@ export default function EmekdaslarPage() {
                     </div>
                     <span
                       style={{
-                        color: "var(--text-secondary, #94a3b8)",
+                        color: "var(--text-secondary, #64748b)",
                         fontSize: 12,
                       }}
                     >
@@ -493,7 +493,7 @@ export default function EmekdaslarPage() {
                   style={{
                     padding: 24,
                     fontSize: 13,
-                    color: "var(--text-secondary, #94a3b8)",
+                    color: "var(--text-secondary, #64748b)",
                     textAlign: "center",
                   }}
                 >
@@ -568,7 +568,7 @@ export default function EmekdaslarPage() {
                           </td>
                           <td
                             style={{
-                              color: "var(--text-secondary, #94a3b8)",
+                              color: "var(--text-secondary, #64748b)",
                               fontSize: 12,
                               fontWeight: 500,
                             }}
@@ -630,7 +630,7 @@ export default function EmekdaslarPage() {
                     style={{
                       margin: "4px 0 0",
                       fontSize: 12,
-                      color: "var(--text-secondary, #94a3b8)",
+                      color: "var(--text-secondary, #64748b)",
                     }}
                   >
                     {selected.email}
@@ -643,7 +643,7 @@ export default function EmekdaslarPage() {
                         alignItems: "center",
                         gap: 6,
                         background: "var(--warn-bg, rgba(245, 158, 11, 0.16))",
-                        color: "var(--warn-text, #fcd34d)",
+                        color: "var(--warn-text, #b45309)",
                         padding: "4px 8px",
                         borderRadius: 6,
                         fontSize: 12,
@@ -796,7 +796,7 @@ export default function EmekdaslarPage() {
                   <div
                     className="emp-box"
                     style={{
-                      color: "var(--text-secondary, #94a3b8)",
+                      color: "var(--text-secondary, #64748b)",
                       fontSize: 12,
                     }}
                   >
@@ -810,7 +810,7 @@ export default function EmekdaslarPage() {
                       </div>
                       <div
                         style={{
-                          color: "var(--text-secondary, #94a3b8)",
+                          color: "var(--text-secondary, #64748b)",
                           fontSize: 12,
                         }}
                       >
