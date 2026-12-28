@@ -6,7 +6,8 @@ export function getSavedTheme(): PortalTheme {
   if (typeof window === "undefined") return "light";
   try {
     const val = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return val === "light" ? "light" : "dark";
+    if (val === "dark" || val === "light") return val;
+    return "light";
   } catch {
     return "light";
   }
@@ -23,4 +24,3 @@ export function applyPortalTheme(theme: PortalTheme): void {
     // ignore storage errors
   }
 }
-
