@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ChildInfo, loginUser, registerUser } from "@/lib/auth";
+import { DEPARTMENTS } from "@/lib/permissions";
 import "@/app/emekdaslar/emekdaslar.css";
 
 export default function QeydiyyatPage() {
@@ -27,7 +28,7 @@ export default function QeydiyyatPage() {
   const [mode, setMode] = useState<"register" | "login">("register");
 
   const [fullName, setFullName] = useState("");
-  const [department, setDepartment] = useState("Redaksiya");
+  const [department, setDepartment] = useState<string>(DEPARTMENTS[1]);
   const [position, setPosition] = useState("Əməkdaş");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -194,7 +195,13 @@ export default function QeydiyyatPage() {
                     <label className="emp-subtitle" style={{ display: "block", marginBottom: 6 }}>
                       <Building2 size={12} style={{ verticalAlign: "middle", marginRight: 4 }} /> Departament
                     </label>
-                    <input className="emp-input" value={department} onChange={(e) => setDepartment(e.target.value)} />
+                    <select className="emp-select" value={department} onChange={(e) => setDepartment(e.target.value)}>
+                      {DEPARTMENTS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div>
                     <label className="emp-subtitle" style={{ display: "block", marginBottom: 6 }}>

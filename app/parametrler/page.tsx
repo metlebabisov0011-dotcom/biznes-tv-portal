@@ -11,7 +11,7 @@ import {
 import { usePortalRole } from "@/components/PortalChrome";
 import { STAFF_MEMBERS } from "../../components/Sidebar";
 
-type RoleKey = "bas_direktor" | "layihe_rehberi" | "koordinator" | "emekdas";
+type RoleKey = "bas_direktor" | "departament_rehberi" | "koordinator" | "emekdas";
 
 interface StaffMemberLike {
   id: string;
@@ -50,8 +50,8 @@ const ROLE_PERMISSIONS: RolePermissionRow[] = [
     canEditBroadcast: true,
   },
   {
-    roleKey: "layihe_rehberi",
-    roleTitle: "Layihə rəhbəri",
+    roleKey: "departament_rehberi",
+    roleTitle: "Departament rəhbəri",
     description:
       "Layihələr, çəkilişlər, tərəfdaş bazası və sorğuların koordinasiyası.",
     canManageRbac: false,

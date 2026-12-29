@@ -33,7 +33,7 @@ interface LeaveRequestItem {
 const ROLE_LABELS: Record<string, string> = {
   bas_admin: "Baş admin",
   bas_direktor: "Baş direktor / İT rəhbər",
-  layihe_rehberi: "İstehsal və Layihə rəhbəri",
+  departament_rehberi: "İstehsal və Departament rəhbəri",
   koordinator: "Koordinator",
   emekdas: "Əməkdaş",
 };
@@ -83,7 +83,7 @@ const INITIAL_LEAVES: LeaveRequestItem[] = [
     staffName: STAFF_MEMBERS[1]?.name || "Nigar Ələsgərova",
     roleLabel: getStaffRoleLabel(
       STAFF_MEMBERS[1],
-      "İstehsal və Layihə rəhbəri"
+      "İstehsal və Departament rəhbəri"
     ),
     leaveType: "Sahə / ezamiyyət",
     startDate: todayIso(),

@@ -21,7 +21,7 @@ const STORAGE_KEY = "btv_portal_kpi_rankings_v1";
 const ROLE_LABELS: Record<string, string> = {
   bas_admin: "Baş admin",
   bas_direktor: "Baş direktor / İT rəhbər",
-  layihe_rehberi: "Layihə rəhbəri",
+  departament_rehberi: "Departament rəhbəri",
   koordinator: "Koordinator",
   emekdas: "Əməkdaş",
 };
@@ -49,7 +49,7 @@ const INITIAL_RANKINGS: StaffKpiRankingItem[] = [
   {
     id: "RNK-02",
     staffName: STAFF_MEMBERS[1]?.name || "Nigar Ələsgərova",
-    roleLabel: resolveRoleLabel(STAFF_MEMBERS[1], "İstehsal və Layihə rəhbəri"),
+    roleLabel: resolveRoleLabel(STAFF_MEMBERS[1], "İstehsal və Departament rəhbəri"),
     department: "İstehsal və Layihələr",
     tasksScore: 95,
     reportsScore: 94,

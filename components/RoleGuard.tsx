@@ -8,7 +8,7 @@ import type { PortalRole } from "@/components/Sidebar";
 const ROLE_ALLOWED_ROUTES: Record<PortalRole, string[] | "*"> = {
   bas_admin: "*",
   bas_direktor: "*",
-  layihe_rehberi: [
+  departament_rehberi: [
     "/",
     "/tapsiriqlar",
     "/cekilisler",

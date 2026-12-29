@@ -56,8 +56,8 @@ export const STAFF_MEMBERS: StaffMember[] = [
   {
     id: "2",
     name: "Nigar Ələsgərova",
-    role: "layihe_rehberi",
-    position: "Layihə rəhbəri",
+    role: "departament_rehberi",
+    position: "Departament rəhbəri",
   },
   {
     id: "3",
@@ -142,7 +142,7 @@ const NAV_SECTIONS: NavSection[] = [
 const ROLE_ALLOWED_HREFS: Record<PortalRole, string[] | "*"> = {
   bas_admin: "*",
   bas_direktor: "*",
-  layihe_rehberi: [
+  departament_rehberi: [
     "/",
     "/tapsiriqlar",
     "/cekilisler",

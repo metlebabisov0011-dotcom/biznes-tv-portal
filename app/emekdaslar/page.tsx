@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { PortalRole, getRoleLabel } from "@/lib/permissions";
+import { PortalRole, getRoleLabel, DEPARTMENTS } from "@/lib/permissions";
 import {
   AUDIT_STORAGE_KEY,
   EMPLOYEES_STORAGE_KEY,
@@ -62,7 +62,7 @@ interface AuditItem {
 const ROLE_OPTIONS: { value: PortalRole; label: string }[] = [
   { value: "bas_admin", label: "Baş direktor / İT rəhbər" },
   { value: "bas_direktor", label: "Baş direktor" },
-  { value: "layihe_rehberi", label: "Layihə rəhbəri" },
+  { value: "departament_rehberi", label: "Departament rəhbəri" },
   { value: "koordinator", label: "Koordinator" },
   { value: "emekdas", label: "Əməkdaş" },
 ];
@@ -72,8 +72,8 @@ const DEFAULT_EMPLOYEES: Employee[] = [
     id: "1",
     fullName: "Nigar Ələsgərova",
     email: "nigar@biznestv.az",
-    role: "layihe_rehberi",
-    position: "Layihə Rəhbəri",
+    role: "departament_rehberi",
+    position: "Departament Rəhbəri",
     department: "Rəhbərlik",
     schedule: "09:30 - 18:30",
     activeTasks: 3,
@@ -358,6 +358,14 @@ export default function EmekdaslarPage() {
     setMsg(`${emp.fullName}: rol dəyişdirildi (${nextRoleLabel})`);
   }
 
+  function changeDepartment(emp: Employee, nextDepartment: string) {
+    setEmployees((prev) =>
+      prev.map((x) => (x.id === emp.id ? { ...x, department: nextDepartment } : x))
+    );
+    addAudit(emp.fullName, `Departament -> ${nextDepartment}`);
+    setMsg(`${emp.fullName}: departament dəyişdirildi (${nextDepartment})`);
+  }
+
   function closeComplaint(complaintId: string) {
     if (!selected) return;
     setEmployees((prev) =>
@@ -562,9 +570,18 @@ export default function EmekdaslarPage() {
                             </select>
                           </td>
                           <td>
-                            <span className="emp-badge-dept">
-                              {emp.department || "Ümumi"}
-                            </span>
+                            <select
+                              value={emp.department || DEPARTMENTS[0]}
+                              onChange={(e) => changeDepartment(emp, e.target.value)}
+                              className="emp-select"
+                              style={{ minWidth: 165, padding: "5px 8px", fontSize: 12 }}
+                            >
+                              {DEPARTMENTS.map((d) => (
+                                <option key={d} value={d}>
+                                  {d}
+                                </option>
+                              ))}
+                            </select>
                           </td>
                           <td
                             style={{

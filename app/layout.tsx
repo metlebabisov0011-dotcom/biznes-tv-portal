@@ -17,7 +17,7 @@ function normalizeRole(raw: unknown): PortalRole {
   if (
     raw === "bas_admin" ||
     raw === "bas_direktor" ||
-    raw === "layihe_rehberi" ||
+    raw === "departament_rehberi" ||
     raw === "koordinator" ||
     raw === "emekdas"
   ) {

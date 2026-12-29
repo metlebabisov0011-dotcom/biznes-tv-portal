@@ -185,3 +185,38 @@ aside a:hover[style*="rgb(0, 212, 255)"] {
   background-color: #00d4ff !important;
   color: #001a4d !important;
 }
+
+/* Siçan üstünə gələndə kart/düymələrin bir az böyüməsi */
+main button,
+main [class*="card"],
+main [class*="panel"],
+.btv-hover-pop {
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+main button:hover,
+.btv-hover-pop:hover {
+  transform: scale(1.04);
+}
+
+main [class*="card"]:hover,
+main [class*="panel"]:hover,
+main section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+main button:active,
+.btv-hover-pop:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main button,
+  main [class*="card"],
+  main [class*="panel"],
+  .btv-hover-pop {
+    transition: none !important;
+    transform: none !important;
+  }
+}

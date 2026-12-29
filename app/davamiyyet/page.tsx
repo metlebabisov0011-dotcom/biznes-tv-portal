@@ -29,7 +29,7 @@ interface AttendanceRecord {
 const ROLE_LABELS: Record<string, string> = {
   bas_admin: "Baş admin",
   bas_direktor: "Baş direktor / İT rəhbər",
-  layihe_rehberi: "Layihə rəhbəri",
+  departament_rehberi: "Departament rəhbəri",
   koordinator: "Koordinator",
   emekdas: "Əməkdaş",
 };
@@ -83,7 +83,7 @@ const INITIAL_ATTENDANCE: AttendanceRecord[] = [
     id: "DAV-102",
     date: todayIso(),
     staffName: STAFF_MEMBERS[1]?.name || "Nigar Ələsgərova",
-    roleLabel: resolveRoleLabel(STAFF_MEMBERS[1], "İstehsal və Layihə rəhbəri"),
+    roleLabel: resolveRoleLabel(STAFF_MEMBERS[1], "İstehsal və Departament rəhbəri"),
     checkIn: "10:00",
     checkOut: "18:15",
     workLocation: "Sahə / Çəkiliş Görüşü",

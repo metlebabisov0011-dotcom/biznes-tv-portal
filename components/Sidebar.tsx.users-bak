@@ -38,7 +38,7 @@ import {
 
 export type PortalRole =
   | "bas_direktor"
-  | "layihe_rehberi"
+  | "departament_rehberi"
   | "koordinator"
   | "emekdas";
 
@@ -75,8 +75,8 @@ export const STAFF_MEMBERS: StaffMember[] = [
   {
     id: "staff-nigar",
     name: "Nigar Ələsgərova",
-    roleLabel: "Direktor / Layihə rəhbəri",
-    role: "layihe_rehberi",
+    roleLabel: "Direktor / Departament rəhbəri",
+    role: "departament_rehberi",
     department: "İstehsal və Layihələr",
   },
   {
@@ -170,7 +170,7 @@ const NAV_GROUPS: NavGroup[] = [
         label: "Struktur Audit",
         href: "/struktur-audit",
         icon: ShieldCheck,
-        roles: ["bas_direktor", "layihe_rehberi"],
+        roles: ["bas_direktor", "departament_rehberi"],
       },
       {
         label: "Parametrlər & RBAC",

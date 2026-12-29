@@ -39,8 +39,8 @@ const DEFAULT_EMPLOYEES: Employee[] = [
     id: "1",
     fullName: "Nigar Ələsgərova",
     email: "nigar@biznestv.az",
-    role: "layihe_rehberi",
-    position: "Layihə Rəhbəri",
+    role: "departament_rehberi",
+    position: "Departament Rəhbəri",
     status: "active",
     complaints: [],
   },
@@ -276,7 +276,7 @@ export default function EmekdaslarPage() {
                       className="w-full rounded-xl border border-slate-700  p-2.5 text-sm"
                     >
                       <option value="bas_direktor">Baş direktor</option>
-                      <option value="layihe_rehberi">Layihə rəhbəri</option>
+                      <option value="departament_rehberi">Departament rəhbəri</option>
                       <option value="koordinator">Koordinator</option>
                       <option value="emekdas">Əməkdaş</option>
                     </select>
