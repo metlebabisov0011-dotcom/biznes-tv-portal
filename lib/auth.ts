@@ -67,7 +67,7 @@ export function saveUsers(users: PortalUser[]): void {
   window.localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
 }
 
-export function getCurrentSession(): { userId: string; email: string; fullName: string; role: PortalRole } | null {
+export function getCurrentSession(): { userId: string; email: string; fullName: string; role: PortalRole; department?: string } | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(SESSION_STORAGE_KEY);
@@ -172,6 +172,7 @@ export function loginUser(emailInput: string, password: string): { ok: boolean; 
       email: user.email,
       fullName: user.fullName,
       role: user.role,
+      department: user.department,
     })
   );
 

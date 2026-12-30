@@ -1,4 +1,4 @@
-﻿export type PortalRole = "bas_direktor" | "layihe_rehberi" | "koordinator" | "emekdas";
+﻿export type PortalRole = "bas_direktor" | "departament_rehberi" | "koordinator" | "emekdas";
 
 export interface GovernanceState {
   role: PortalRole;
@@ -18,7 +18,7 @@ export function recordAuditLog(action: string, meta?: Record<string, unknown>): 
 }
 
 export function assertRole(role: string | undefined): PortalRole {
-  if (role === "bas_direktor" || role === "layihe_rehberi" || role === "koordinator" || role === "emekdas") {
+  if (role === "bas_direktor" || role === "departament_rehberi" || role === "koordinator" || role === "emekdas") {
     return role;
   }
   return "emekdas";

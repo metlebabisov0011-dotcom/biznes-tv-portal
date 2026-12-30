@@ -41,6 +41,7 @@ export default function RootLayout({
   );
   const [sessionName, setSessionName] = useState<string | null>(null);
   const [sessionEmail, setSessionEmail] = useState<string | null>(null);
+  const [sessionDepartment, setSessionDepartment] = useState<string | null>(null);
   const [hasSession, setHasSession] = useState<boolean>(false);
   const [authReady, setAuthReady] = useState<boolean>(false);
   const [isOpenMobile, setIsOpenMobile] = useState<boolean>(false);
@@ -51,6 +52,7 @@ export default function RootLayout({
       setHasSession(false);
       setSessionName(null);
       setSessionEmail(null);
+      setSessionDepartment(null);
       setRoleState("emekdas");
       setAuthReady(true);
       return;
@@ -61,6 +63,7 @@ export default function RootLayout({
     setRoleState(nextRole);
     setSessionName(session.fullName || null);
     setSessionEmail(session.email || null);
+    setSessionDepartment(session.department || null);
 
     const emailPrefix = session.email?.split("@")[0]?.toLowerCase();
     const matched = STAFF_MEMBERS.find(
@@ -117,6 +120,7 @@ export default function RootLayout({
     userName: sessionName || selectedStaff.name,
     isChair: role === "bas_direktor" || role === "bas_admin",
     sessionEmail,
+    department: sessionDepartment,
     hasSession,
     authReady,
   };

@@ -17,6 +17,7 @@ export interface RoleContextValue {
   userName: string;
   isChair: boolean;
   sessionEmail: string | null;
+  department: string | null;
   hasSession: boolean;
   authReady: boolean;
 }
@@ -42,6 +43,7 @@ export function usePortalRole(): RoleContextValue {
       userName: "Mətin Abışov",
       isChair: false,
       sessionEmail: null,
+      department: null,
       hasSession: false,
       authReady: false,
     };

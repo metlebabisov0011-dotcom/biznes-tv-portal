@@ -11,8 +11,15 @@ import {
 } from "lucide-react";
 import { usePortalRole } from "@/components/PortalChrome";
 import { STAFF_MEMBERS } from "../../components/Sidebar";
+import {
+  DEPARTMENTS,
+  ApprovalStage,
+  getApprovalStageLabel,
+  canActOnApprovalStage,
+  nextApprovalStage,
+} from "@/lib/permissions";
 
-type ReportStatus = "Gözləmədə" | "Təsdiqləndi" | "Düzəliş tələb olunur";
+type ReportStatus = ApprovalStage | "Düzəliş tələb olunur";
 
 interface DailyReportItem {
   id: string;
@@ -32,13 +39,14 @@ function todayIso() {
 
 function reportBadgeStyle(status: ReportStatus): React.CSSProperties {
   switch (status) {
-    case "Təsdiqləndi":
+    case "APPROVED":
       return {
         backgroundColor: "rgba(16, 185, 129, 0.16)",
         color: "#047857",
         border: "1px solid rgba(16, 185, 129, 0.35)",
       };
     case "Düzəliş tələb olunur":
+    case "REJECTED":
       return {
         backgroundColor: "rgba(245, 158, 11, 0.16)",
         color: "#b45309",
@@ -53,6 +61,11 @@ function reportBadgeStyle(status: ReportStatus): React.CSSProperties {
   }
 }
 
+function reportStatusLabel(status: ReportStatus): string {
+  if (status === "Düzəliş tələb olunur") return status;
+  return getApprovalStageLabel(status as ApprovalStage);
+}
+
 const INITIAL_REPORTS: DailyReportItem[] = [
   {
     id: "HSB-101",
@@ -64,24 +77,24 @@ const INITIAL_REPORTS: DailyReportItem[] = [
       "SRT/RTMP axın parametrləri nəzarətdə saxlanıldı, portal səhifələri və marşrutlaşdırma yoxlanıldı.",
     blockersOrNotes: "Sistem sabit işləyir, əlavə fasilə qeydə alınmayıb.",
     kpiScore: 96,
-    status: "Təsdiqləndi",
+    status: "APPROVED",
   },
   {
     id: "HSB-102",
     date: todayIso(),
     authorName: "Nigar Ələsgərova",
-    department: "İstehsal və Layihələr",
+    department: "Redaksiya",
     summary: "Çəkiliş planlaması, tərəfdaş materialları və redaksiya koordinasiyası",
     completedWork:
       "Bugünkü çəkiliş və reportaj mövzuları dəqiqləşdirildi, təhvil saatları bölüşdürüldü.",
     blockersOrNotes: "Montaj komandasından son kadrların təhvili gözlənilir.",
     kpiScore: 92,
-    status: "Gözləmədə",
+    status: "PENDING_DEPARTMENT",
   },
 ];
 
 export default function DailyReportPage() {
-  const { selectedStaff } = usePortalRole();
+  const { selectedStaff, role, department: myDepartment } = usePortalRole();
   const [reports, setReports] = useState<DailyReportItem[]>(INITIAL_REPORTS);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -90,7 +103,7 @@ export default function DailyReportPage() {
   const [authorName, setAuthorName] = useState(
     selectedStaff?.name || "Mətin Abışov"
   );
-  const [department, setDepartment] = useState("İT və Yayım Texnologiyaları");
+  const [department, setDepartment] = useState<string>(myDepartment || DEPARTMENTS[0]);
   const [summary, setSummary] = useState("");
   const [completedWork, setCompletedWork] = useState("");
   const [blockersOrNotes, setBlockersOrNotes] = useState("");
@@ -105,8 +118,8 @@ export default function DailyReportPage() {
         : 0;
     return {
       total: reports.length,
-      approved: reports.filter((r) => r.status === "Təsdiqləndi").length,
-      pending: reports.filter((r) => r.status === "Gözləmədə").length,
+      approved: reports.filter((r) => r.status === "APPROVED").length,
+      pending: reports.filter((r) => r.status !== "APPROVED" && r.status !== "REJECTED").length,
       avgKpi,
     };
   }, [reports]);
@@ -142,7 +155,7 @@ export default function DailyReportPage() {
         completedWork: completedWork.trim(),
         blockersOrNotes: blockersOrNotes.trim() || "Əlavə qeyd daxil edilməyib.",
         kpiScore: score,
-        status: "Gözləmədə",
+        status: "PENDING_DEPARTMENT",
       },
       ...prev,
     ]);
@@ -156,6 +169,16 @@ export default function DailyReportPage() {
     setReports((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status } : r))
     );
+  };
+
+  // Hesabatın cari mərhələsinə görə bu istifadəçi qərar verə bilirmi
+  // (departament rəhbəri yalnız öz departamentindəkini, sonra son söz baş direktorundur)
+  const canDecide = (r: DailyReportItem) =>
+    r.status !== "Düzəliş tələb olunur" &&
+    canActOnApprovalStage(role, r.status as ApprovalStage, myDepartment || undefined, r.department);
+
+  const handleApprove = (r: DailyReportItem) => {
+    handleStatusChange(r.id, nextApprovalStage(role, r.status as ApprovalStage));
   };
 
   const handleDelete = (id: string) => {
@@ -346,11 +369,9 @@ export default function DailyReportPage() {
             ))}
           </select>
 
-          <input
-            type="text"
+          <select
             value={department}
             onChange={(e) => setDepartment(e.target.value)}
-            placeholder="Şöbə"
             style={{
               borderRadius: "8px",
               border: "1px solid #e2e8f0",
@@ -359,7 +380,13 @@ export default function DailyReportPage() {
               padding: "8px 10px",
               fontSize: "12.5px",
             }}
-          />
+          >
+            {DEPARTMENTS.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
 
           <input
             type="number"
@@ -506,8 +533,9 @@ export default function DailyReportPage() {
           }}
         >
           <option value="ALL">Bütün statuslar</option>
-          <option value="Gözləmədə">Gözləmədə</option>
-          <option value="Təsdiqləndi">Təsdiqləndi</option>
+          <option value="PENDING_DEPARTMENT">Departament rəhbərini gözləyir</option>
+          <option value="PENDING_DIRECTOR">Baş direktoru gözləyir</option>
+          <option value="APPROVED">Təsdiqləndi</option>
           <option value="Düzəliş tələb olunur">Düzəliş tələb olunur</option>
         </select>
       </div>
@@ -559,7 +587,7 @@ export default function DailyReportPage() {
                     borderRadius: "999px",
                   }}
                 >
-                  {rep.status}
+                  {reportStatusLabel(rep.status)}
                 </span>
                 <span style={{ fontSize: "12px", color: "#4338ca", fontWeight: 600 }}>
                   KPI: {rep.kpiScore}%
@@ -584,49 +612,60 @@ export default function DailyReportPage() {
             </div>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-              <button
-                type="button"
-                onClick={() => handleStatusChange(rep.id, "Təsdiqləndi")}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  padding: "6px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(16, 185, 129, 0.35)",
-                  backgroundColor: "rgba(16, 185, 129, 0.14)",
-                  color: "#047857",
-                  fontSize: "12px",
-                  cursor: "pointer",
-                }}
-              >
-                <CheckCircle2 size={14} />
-                <span>Təsdiqlə</span>
-              </button>
+              {canDecide(rep) && (
+                <button
+                  type="button"
+                  onClick={() => handleApprove(rep)}
+                  className="btv-hover-pop"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    padding: "6px 10px",
+                    borderRadius: "8px",
+                    border: "1px solid rgba(16, 185, 129, 0.35)",
+                    backgroundColor: "rgba(16, 185, 129, 0.14)",
+                    color: "#047857",
+                    fontSize: "12px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <CheckCircle2 size={14} />
+                  <span>
+                    {rep.status === "PENDING_DEPARTMENT"
+                      ? "Departament olaraq təsdiqlə"
+                      : "Son təsdiq"}
+                  </span>
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={() => handleStatusChange(rep.id, "Düzəliş tələb olunur")}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  padding: "6px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(245, 158, 11, 0.35)",
-                  backgroundColor: "rgba(245, 158, 11, 0.14)",
-                  color: "#b45309",
-                  fontSize: "12px",
-                  cursor: "pointer",
-                }}
-              >
-                <RotateCcw size={14} />
-                <span>Düzəliş</span>
-              </button>
+              {canDecide(rep) && (
+                <button
+                  type="button"
+                  onClick={() => handleStatusChange(rep.id, "Düzəliş tələb olunur")}
+                  className="btv-hover-pop"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    padding: "6px 10px",
+                    borderRadius: "8px",
+                    border: "1px solid rgba(245, 158, 11, 0.35)",
+                    backgroundColor: "rgba(245, 158, 11, 0.14)",
+                    color: "#b45309",
+                    fontSize: "12px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <RotateCcw size={14} />
+                  <span>Düzəliş</span>
+                </button>
+              )}
 
               <button
                 type="button"
                 onClick={() => handleDelete(rep.id)}
+                className="btv-hover-pop"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",

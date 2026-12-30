@@ -11,6 +11,13 @@ import {
 } from "lucide-react";
 import { usePortalRole } from "@/components/PortalChrome";
 import { STAFF_MEMBERS } from "../../components/Sidebar";
+import {
+  DEPARTMENTS,
+  ApprovalStage,
+  getApprovalStageLabel,
+  canActOnApprovalStage,
+  nextApprovalStage,
+} from "@/lib/permissions";
 
 type CashRequestCategory =
   | "Yayım & Şəbəkə"
@@ -18,17 +25,23 @@ type CashRequestCategory =
   | "Ofis & Təsərrüfat"
   | "Avans / Tədbir";
 
-type CashRequestStatus = "Gözləmədə" | "Təsdiqləndi" | "İmtina edildi";
+type CashRequestStatus = ApprovalStage | "İmtina edildi";
 
 interface CashRequestItem {
   id: string;
   title: string;
   amountAzn: number;
   category: CashRequestCategory;
+  department: string;
   requesterName: string;
   requestDate: string;
   purpose: string;
   status: CashRequestStatus;
+}
+
+function cashStatusLabel(status: CashRequestStatus): string {
+  if (status === "İmtina edildi") return status;
+  return getApprovalStageLabel(status as ApprovalStage);
 }
 
 function todayIso() {
@@ -37,7 +50,7 @@ function todayIso() {
 
 function cashBadgeStyle(status: CashRequestStatus): React.CSSProperties {
   switch (status) {
-    case "Təsdiqləndi":
+    case "APPROVED":
       return {
         backgroundColor: "rgba(16, 185, 129, 0.16)",
         color: "#047857",
@@ -64,25 +77,27 @@ const INITIAL_CASH_REQUESTS: CashRequestItem[] = [
     title: "Studiyanın SRT/RTMP Bağlantısı və Kabel Ehtiyatları",
     amountAzn: 145,
     category: "Yayım & Şəbəkə",
+    department: DEPARTMENTS[4],
     requesterName: STAFF_MEMBERS[0]?.name || "Mətin Abışov",
     requestDate: todayIso(),
     purpose: "Efir xəttinin kəsintisiz işləməsi üçün ehtiyat naqil və adapter təminatı.",
-    status: "Təsdiqləndi",
+    status: "APPROVED",
   },
   {
     id: "KSS-102",
     title: "Sahə Çəkilişi və Reportaj Nəqliyyat Xərci",
     amountAzn: 85,
     category: "Çəkiliş & Sahə",
+    department: DEPARTMENTS[1],
     requesterName: STAFF_MEMBERS[1]?.name || "Nigar Ələsgərova",
     requestDate: todayIso(),
     purpose: "Tərəfdaş qurum çəkilişi və materialların operativ çatdırılması.",
-    status: "Gözləmədə",
+    status: "PENDING_DEPARTMENT",
   },
 ];
 
 export default function CashRequestsPage() {
-  const { selectedStaff } = usePortalRole();
+  const { selectedStaff, role, department: myDepartment } = usePortalRole();
   const [requests, setRequests] =
     useState<CashRequestItem[]>(INITIAL_CASH_REQUESTS);
   const [search, setSearch] = useState("");
@@ -92,6 +107,7 @@ export default function CashRequestsPage() {
   const [amountAzn, setAmountAzn] = useState("50");
   const [category, setCategory] =
     useState<CashRequestCategory>("Yayım & Şəbəkə");
+  const [department, setDepartment] = useState<string>(myDepartment || DEPARTMENTS[0]);
   const [requesterName, setRequesterName] = useState(
     selectedStaff?.name || "Mətin Abışov"
   );
@@ -100,19 +116,27 @@ export default function CashRequestsPage() {
 
   const stats = useMemo(() => {
     const approvedSum = requests
-      .filter((r) => r.status === "Təsdiqləndi")
+      .filter((r) => r.status === "APPROVED")
       .reduce((acc, r) => acc + r.amountAzn, 0);
     const pendingSum = requests
-      .filter((r) => r.status === "Gözləmədə")
+      .filter((r) => r.status !== "APPROVED" && r.status !== "İmtina edildi")
       .reduce((acc, r) => acc + r.amountAzn, 0);
 
     return {
       totalCount: requests.length,
-      approvedCount: requests.filter((r) => r.status === "Təsdiqləndi").length,
+      approvedCount: requests.filter((r) => r.status === "APPROVED").length,
       approvedSum,
       pendingSum,
     };
   }, [requests]);
+
+  const canDecide = (r: CashRequestItem) =>
+    r.status !== "İmtina edildi" &&
+    canActOnApprovalStage(role, r.status as ApprovalStage, myDepartment || undefined, r.department);
+
+  const handleApprove = (r: CashRequestItem) => {
+    handleStatusChange(r.id, nextApprovalStage(role, r.status as ApprovalStage));
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -143,10 +167,11 @@ export default function CashRequestsPage() {
         title: title.trim(),
         amountAzn: numericAmount,
         category,
+        department,
         requesterName: requesterName || selectedStaff?.name || "Mətin Abışov",
         requestDate: requestDate || todayIso(),
         purpose: purpose.trim() || "Xidməti xərc sorğusu.",
-        status: "Gözləmədə",
+        status: "PENDING_DEPARTMENT",
       },
       ...prev,
     ]);
@@ -361,6 +386,25 @@ export default function CashRequestsPage() {
         </select>
 
         <select
+          value={department}
+          onChange={(e) => setDepartment(e.target.value)}
+          style={{
+            borderRadius: "8px",
+            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            color: "#001a4d",
+            padding: "8px 10px",
+            fontSize: "12.5px",
+          }}
+        >
+          {DEPARTMENTS.map((d) => (
+            <option key={d} value={d}>
+              {d}
+            </option>
+          ))}
+        </select>
+
+        <select
           value={requesterName}
           onChange={(e) => setRequesterName(e.target.value)}
           style={{
@@ -486,8 +530,9 @@ export default function CashRequestsPage() {
           }}
         >
           <option value="ALL">Bütün statuslar</option>
-          <option value="Gözləmədə">Gözləmədə</option>
-          <option value="Təsdiqləndi">Təsdiqləndi</option>
+          <option value="PENDING_DEPARTMENT">Departament rəhbərini gözləyir</option>
+          <option value="PENDING_DIRECTOR">Baş direktoru gözləyir</option>
+          <option value="APPROVED">Təsdiqləndi</option>
           <option value="İmtina edildi">İmtina edildi</option>
         </select>
       </div>
@@ -539,7 +584,7 @@ export default function CashRequestsPage() {
                     borderRadius: "999px",
                   }}
                 >
-                  {req.status}
+                  {cashStatusLabel(req.status)}
                 </span>
                 <span
                   style={{
@@ -557,7 +602,7 @@ export default function CashRequestsPage() {
               </div>
 
               <div style={{ fontSize: "12px", color: "#64748b" }}>
-                Müraciətçi: <strong style={{ color: "#001a4d" }}>{req.requesterName}</strong>
+                Müraciətçi: <strong style={{ color: "#001a4d" }}>{req.requesterName}</strong> · {req.department}
               </div>
 
               <div style={{ fontSize: "12.5px", color: "#334155", marginTop: "2px" }}>
@@ -566,48 +611,59 @@ export default function CashRequestsPage() {
             </div>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-              <button
-                type="button"
-                onClick={() => handleStatusChange(req.id, "Təsdiqləndi")}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  padding: "6px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(16, 185, 129, 0.35)",
-                  backgroundColor: "rgba(16, 185, 129, 0.14)",
-                  color: "#047857",
-                  fontSize: "12px",
-                  cursor: "pointer",
-                }}
-              >
-                <CheckCircle2 size={14} />
-                <span>Təsdiqlə</span>
-              </button>
+              {canDecide(req) && (
+                <button
+                  type="button"
+                  onClick={() => handleApprove(req)}
+                  className="btv-hover-pop"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    padding: "6px 10px",
+                    borderRadius: "8px",
+                    border: "1px solid rgba(16, 185, 129, 0.35)",
+                    backgroundColor: "rgba(16, 185, 129, 0.14)",
+                    color: "#047857",
+                    fontSize: "12px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <CheckCircle2 size={14} />
+                  <span>
+                    {req.status === "PENDING_DEPARTMENT"
+                      ? "Departament olaraq təsdiqlə"
+                      : "Son təsdiq"}
+                  </span>
+                </button>
+              )}
+
+              {canDecide(req) && (
+                <button
+                  type="button"
+                  onClick={() => handleStatusChange(req.id, "İmtina edildi")}
+                  className="btv-hover-pop"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    padding: "6px 10px",
+                    borderRadius: "8px",
+                    border: "1px solid rgba(239, 68, 68, 0.35)",
+                    backgroundColor: "rgba(239, 68, 68, 0.14)",
+                    color: "#b91c1c",
+                    fontSize: "12px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <XCircle size={14} />
+                  <span>İmtina</span>
+                </button>
+              )}
 
               <button
                 type="button"
-                onClick={() => handleStatusChange(req.id, "İmtina edildi")}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  padding: "6px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(239, 68, 68, 0.35)",
-                  backgroundColor: "rgba(239, 68, 68, 0.14)",
-                  color: "#b91c1c",
-                  fontSize: "12px",
-                  cursor: "pointer",
-                }}
-              >
-                <XCircle size={14} />
-                <span>İmtina</span>
-              </button>
-
-              <button
-                type="button"
+                className="btv-hover-pop"
                 onClick={() => handleDelete(req.id)}
                 style={{
                   display: "inline-flex",
